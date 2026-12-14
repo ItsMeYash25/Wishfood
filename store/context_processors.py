@@ -14,4 +14,5 @@ def cart(request):
 
 def site(request):
     """Site-wide flags for templates."""
-    return {'demo_mode': settings.DEMO_MODE, 'google_site_verification': settings.GOOGLE_SITE_VERIFICATION}
+    return {'demo_mode': settings.DEMO_MODE, 'google_site_verification': settings.GOOGLE_SITE_VERIFICATION,
+            'ai_provider': settings.LLM_PROVIDER_NAME if settings.LLM_API_KEY else ''}

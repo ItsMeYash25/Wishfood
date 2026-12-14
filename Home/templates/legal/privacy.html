@@ -27,8 +27,9 @@ who we share it with and the choices you have. We collect only what we need to t
 	<li><strong>Table reservations:</strong> date, time and party size, linked to your account.</li>
 	<li><strong>Contact form:</strong> the name, email address and message you send.</li>
 	<li><strong>Menu search and the AI menu assistant:</strong> your questions are processed on our own servers to find
-		dishes and write an answer. We don't store your conversations or use them to train any model. Please don't
-		include personal or sensitive details in them.</li>
+		matching dishes.{% if ai_provider %} To write the assistant's reply, your question and the matching menu items are
+		sent to {{ ai_provider }}, an AI service, which returns the answer.{% endif %} We don't store your conversations or
+		use them to train any model. Please don't include personal or sensitive details in them.</li>
 </ul>
 <h3>Collected automatically</h3>
 <ul>
@@ -54,6 +55,7 @@ emails, and we don't sell your personal data.</p>
 <ul>
 	<li><strong>Razorpay</strong>, to process payments and refunds.</li>
 	<li><strong>Google</strong>, if you choose to sign in with Google.</li>
+	{% if ai_provider %}<li><strong>{{ ai_provider }}</strong>, which writes the AI menu assistant's replies from your question and our menu.</li>{% endif %}
 	<li>Our <strong>email provider</strong>, to deliver sign-in codes and receipts.</li>
 	<li>Our <strong>delivery staff</strong>, who receive your name, mobile number and address for your order.</li>
 	<li>Our <strong>hosting and database providers</strong>, who store data on our behalf.</li>

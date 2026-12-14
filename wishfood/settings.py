@@ -202,3 +202,9 @@ UNSPLASH_APP_NAME = 'wishfood'  # used in the utm_source of photo credits, as Un
 CHROMA_PATH = os.environ.get('CHROMA_PATH', BASE_DIR / 'chroma_db')
 OLLAMA_URL = os.environ.get('OLLAMA_URL', 'http://127.0.0.1:11434')
 OLLAMA_MODEL = os.environ.get('OLLAMA_MODEL', 'llama3.2:3b')
+# Hosted alternative for servers that can't run Ollama (e.g. Render's free plan): any OpenAI-compatible API.
+# When LLM_API_KEY is set it is used instead of Ollama. Default: Groq (free tier, https://console.groq.com/keys).
+LLM_API_KEY = os.environ.get('LLM_API_KEY', '')
+LLM_API_URL = os.environ.get('LLM_API_URL', 'https://api.groq.com/openai/v1')
+LLM_MODEL = os.environ.get('LLM_MODEL', 'openai/gpt-oss-20b')
+LLM_PROVIDER_NAME = os.environ.get('LLM_PROVIDER_NAME', 'Groq')  # named in the privacy policy

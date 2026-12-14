@@ -77,6 +77,9 @@ payment signature is verified server-side before an order is marked paid.
 - **Menu assistant**: chat widget that answers questions about the menu. It uses a local LLM via
   [Ollama](https://ollama.com): install it, then run `ollama pull llama3.2:3b`. Without Ollama the
   assistant still replies with the best matching dishes.
+  On servers that can't run Ollama (e.g. Render's free plan), set `LLM_API_KEY` to a Groq key
+  (https://console.groq.com/keys): replies then come from Groq's hosted model (`LLM_MODEL`, default
+  `openai/gpt-oss-20b`), and the privacy policy names Groq automatically.
 
 Add a good `description` and `tags` to each product in admin; that text is what the AI searches.
 

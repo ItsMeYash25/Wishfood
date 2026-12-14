@@ -101,6 +101,7 @@ def fake_ollama(text):
     return response
 
 
+@override_settings(LLM_API_KEY='')  # these test the local Ollama path, whatever .env says
 class ChatTests(VectorStoreTestCase):
     def setUp(self):
         super().setUp()
@@ -168,3 +169,51 @@ class ChatTests(VectorStoreTestCase):
         products, matched = chat._context_products('spicy starter under 50')
         self.assertFalse(matched)
         self.assertEqual(products, [])  # nothing on this menu costs ₹50 or less
+
+
+def fake_groq(text):
+    """A streamed OpenAI-compatible (Groq) response: reasoning first, then the answer in two pieces."""
+    events = [{'choices': [{'delta': {'reasoning': 'thinking about the menu'}}]},
+              {'choices': [{'delta': {'content': text[:len(text) // 2]}}]},
+              {'choices': [{'delta': {'content': text[len(text) // 2:]}}]}]
+    lines = [f'data: {json.dumps(e)}' for e in events] + ['', 'data: [DONE]']
+    response = mock.MagicMock()
+    response.__enter__.return_value = response
+    response.iter_lines.return_value = lines
+    response.raise_for_status.return_value = None
+    return response
+
+
+@override_settings(LLM_API_KEY='test-key', LLM_MODEL='openai/gpt-oss-20b')
+class HostedLLMTests(ChatTests):
+    @mock.patch('ai.chat.requests.post')
+    def test_uses_groq_when_key_is_set(self, post):
+        post.return_value = fake_groq('Try the Noodles, they are great.')
+        result = chat.reply('noodles')
+        self.assertEqual(result['reply'], 'Try the Noodles, they are great.')  # reasoning is never shown
+        self.assertEqual(result['source'], 'llm')
+        url = post.call_args.args[0]
+        body = post.call_args.kwargs['json']
+        self.assertEqual(url, 'https://api.groq.com/openai/v1/chat/completions')
+        self.assertEqual(post.call_args.kwargs['headers']['Authorization'], 'Bearer test-key')
+        self.assertEqual((body['model'], body['reasoning_effort'], body['stream']), ('openai/gpt-oss-20b', 'low', True))
+        self.assertEqual(body['messages'][0]['role'], 'system')
+
+    @mock.patch('ai.chat.requests.post', side_effect=requests.HTTPError('429 rate limited'))
+    def test_falls_back_to_search_when_groq_fails(self, post):
+        self.assertEqual(chat.reply('something spicy')['source'], 'search')
+
+    def test_privacy_policy_names_the_provider(self):
+        self.assertContains(self.client.get('/privacy'), 'sent to Groq')
+
+    # The Ollama-specific tests from ChatTests don't apply when a hosted key is set
+    test_llm_reply_grounded_in_retrieved_menu = None
+    test_reply_streams_in_pieces = None
+    test_history_is_sanitised = None
+
+
+class NoHostedLLMPolicyTests(VectorStoreTestCase):
+    def test_privacy_policy_omits_provider_without_key(self):
+        with override_settings(LLM_API_KEY=''):
+            self.assertNotContains(self.client.get('/privacy'), 'sent to Groq')
+
