@@ -1,0 +1,51 @@
+{% extends 'extras/base.html' %}
+{% block title %}Enter your code · Wishfood{% endblock title %}
+
+{% block content %}
+<div class="mx-auto max-w-sm py-4 sm:py-10">
+	<h1 class="page-title text-center">Check your email</h1>
+	<p class="mt-2 mb-8 text-center text-sm text-zinc-500">We sent a 6-digit code to <span class="font-medium text-zinc-900">{{ email }}</span>. It expires in 10 minutes.</p>
+
+	<div class="card">
+		<form action="{% url 'login_verify' %}" method="post" class="space-y-4">
+			{% csrf_token %}
+			<div>
+				<label for="otp">Sign-in code</label>
+				<input id="otp" class="text-center text-xl tracking-[0.5em]" type="text" name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required autofocus>
+			</div>
+			<button class="btn btn-primary w-full" type="submit">Sign in</button>
+		</form>
+	</div>
+
+	<div class="mt-4 flex items-center justify-between gap-3 text-sm">
+		<a href="{% url 'login' %}">Use a different email</a>
+		<form action="{% url 'login_resend' %}" method="post">
+			{% csrf_token %}
+			<button type="submit" class="text-link cursor-pointer disabled:cursor-default disabled:text-zinc-400" {% if resend_in %}disabled data-resend-in="{{ resend_in }}"{% endif %}>
+				Resend code{% if resend_in %} in <span data-countdown>{{ resend_in }}</span>s{% endif %}
+			</button>
+		</form>
+	</div>
+</div>
+{% endblock content %}
+
+{% block scripts %}
+<script>
+	// Re-enable "Resend code" when the cooldown ends
+	(function () {
+		var button = document.querySelector('[data-resend-in]')
+		if (!button) return
+		var left = parseInt(button.dataset.resendIn, 10)
+		var timer = setInterval(function () {
+			left -= 1
+			if (left > 0) {
+				button.querySelector('[data-countdown]').textContent = left
+			} else {
+				clearInterval(timer)
+				button.disabled = false
+				button.textContent = 'Resend code'
+			}
+		}, 1000)
+	})()
+</script>
+{% endblock scripts %}

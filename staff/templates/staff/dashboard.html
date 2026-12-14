@@ -1,0 +1,188 @@
+{% extends 'staff/base.html' %}
+{% load staff_tags %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="flex flex-wrap items-baseline justify-between gap-2">
+	<h1 class="text-2xl">Dashboard</h1>
+	<p class="text-sm text-stone-500">{% now "l, j F Y" %}</p>
+</div>
+
+{% if needs_review %}
+<a href="{% url 'staff:orders' %}?status=needs_review" class="mt-4 block rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 hover:no-underline">
+	<strong>{{ needs_review }} order{{ needs_review|pluralize }} need{{ needs_review|pluralize:"s," }} review:</strong> the cart changed during payment. Check and refund or adjust.
+</a>
+{% endif %}
+
+<section class="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Today">
+	<div class="card p-4 sm:p-5">
+		<p class="text-sm text-stone-500">Revenue today</p>
+		<p class="mt-1 text-2xl font-semibold">₹{{ revenue_today|inr }}</p>
+	</div>
+	<div class="card p-4 sm:p-5">
+		<p class="text-sm text-stone-500">Orders today</p>
+		<p class="mt-1 text-2xl font-semibold">{{ orders_today }}</p>
+	</div>
+	<a href="{% url 'staff:board' %}" class="card block p-4 hover:border-orange-300 hover:no-underline sm:p-5">
+		<p class="text-sm text-stone-500">In the kitchen now</p>
+		<p class="mt-1 text-2xl font-semibold text-stone-900">{{ active_orders }}</p>
+		<p class="mt-1 text-xs text-orange-700">Open kitchen board &rarr;</p>
+	</a>
+	<div class="card p-4 sm:p-5">
+		<p class="text-sm text-stone-500">Avg order, 30 days</p>
+		<p class="mt-1 text-2xl font-semibold">₹{{ avg_order|inr }}</p>
+	</div>
+</section>
+
+<section class="card mt-4" aria-labelledby="revenue-title">
+	<div class="flex flex-wrap items-end justify-between gap-3">
+		<div>
+			<h2 id="revenue-title" class="text-base font-medium text-stone-600">Revenue, last 30 days</h2>
+			<p class="mt-1 text-4xl font-semibold tracking-tight sm:text-5xl">₹{{ revenue_30|inr }}</p>
+			<p class="mt-1 text-sm text-stone-500">
+				{{ orders_30 }} orders
+				{% if revenue_delta is not None %}
+				&middot; <span class="font-medium {% if revenue_delta >= 0 %}text-green-700{% else %}text-red-700{% endif %}">{% if revenue_delta >= 0 %}▲ +{% else %}▼ {% endif %}{{ revenue_delta }}%</span> vs previous 30 days
+				{% endif %}
+			</p>
+		</div>
+		{% if chart.best %}<p class="text-sm text-stone-500">Best day: <span class="font-medium text-stone-900">{{ chart.best.date|date:"j M" }}, ₹{{ chart.best.value|inr }}</span></p>{% endif %}
+	</div>
+
+	<div class="relative mt-5" id="revenue-chart">
+		<svg viewBox="0 0 {{ chart.width }} {{ chart.height }}" class="h-auto w-full" role="img" aria-label="Daily revenue for the last 30 days. Use the table below for exact values.">
+			{% for tick in chart.ticks %}
+			<line x1="{{ chart.left }}" x2="{{ chart.width }}" y1="{{ tick.y }}" y2="{{ tick.y }}" stroke="#e7e5e4" stroke-width="1" shape-rendering="crispEdges"/>
+			<text x="{{ chart.left|add:'-8' }}" y="{{ tick.y }}" dy="4" text-anchor="end" font-size="11" fill="#78716c">{{ tick.label }}</text>
+			{% endfor %}
+			{% for bar in chart.bars %}
+			{% if bar.path %}<path d="{{ bar.path }}" fill="#f97316" class="bar"/>{% endif %}
+			{% if bar.label %}<text x="{{ bar.cx }}" y="{{ chart.height }}" dy="-6" text-anchor="middle" font-size="11" fill="#78716c">{{ bar.label }}</text>{% endif %}
+			<rect x="{{ bar.x }}" y="{{ chart.top }}" width="{{ bar.slot }}" height="{{ chart.base|add:'-8' }}" fill="transparent" tabindex="0" class="hit outline-none"
+				data-date="{{ bar.date|date:'D, j M' }}" data-value="₹{{ bar.value|inr }}" data-orders="{{ bar.orders }} order{{ bar.orders|pluralize }}"
+				data-cx="{{ bar.cx }}" aria-label="{{ bar.date|date:'j M' }}: ₹{{ bar.value|inr }} from {{ bar.orders }} orders"/>
+			{% endfor %}
+		</svg>
+		<div id="chart-tip" class="pointer-events-none absolute top-0 hidden -translate-x-1/2 rounded-lg border border-stone-200 bg-white px-3 py-2 text-xs shadow-lg" role="status">
+			<p class="text-sm font-semibold text-stone-900" data-tip="value"></p>
+			<p class="text-stone-500"><span data-tip="date"></span> &middot; <span data-tip="orders"></span></p>
+		</div>
+	</div>
+
+	<details class="mt-3 text-sm">
+		<summary class="cursor-pointer text-stone-500">Show as table</summary>
+		<div class="mt-2 max-h-64 overflow-y-auto">
+			<table class="w-full text-left">
+				<thead class="text-stone-500"><tr><th class="py-1 font-medium">Date</th><th class="py-1 text-right font-medium">Orders</th><th class="py-1 text-right font-medium">Revenue</th></tr></thead>
+				<tbody class="tabular-nums">
+					{% for bar in chart.bars reversed %}
+					<tr class="border-t border-stone-100"><td class="py-1">{{ bar.date|date:"D, j M" }}</td><td class="py-1 text-right">{{ bar.orders }}</td><td class="py-1 text-right">₹{{ bar.value|inr }}</td></tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+	</details>
+</section>
+
+<div class="mt-4 grid gap-4 lg:grid-cols-2">
+	<section class="card">
+		<div class="flex items-baseline justify-between">
+			<h2 class="text-base">Top dishes, 30 days</h2>
+			<a href="{% url 'staff:menu' %}" class="text-sm">Menu &rarr;</a>
+		</div>
+		<p class="mt-0.5 text-xs text-stone-500">By revenue</p>
+		<ul class="mt-4 space-y-3">
+			{% for dish in top_dishes %}
+			<li>
+				<div class="flex justify-between gap-3 text-sm">
+					<span class="truncate">{{ dish.product__name }}</span>
+					<span class="shrink-0 tabular-nums text-stone-600">₹{{ dish.revenue|inr }} <span class="text-stone-400">&middot; {{ dish.qty }} sold</span></span>
+				</div>
+				<div class="mt-1 h-1.5 rounded-full bg-orange-100"><div class="h-1.5 rounded-full bg-orange-500" style="width: {{ dish.pct }}%"></div></div>
+			</li>
+			{% empty %}
+			<li class="text-sm text-stone-500">No orders in the last 30 days.</li>
+			{% endfor %}
+		</ul>
+	</section>
+
+	<section class="card">
+		<div class="flex items-baseline justify-between">
+			<h2 class="text-base">Upcoming reservations</h2>
+			<a href="{% url 'staff:reservations' %}" class="text-sm">All &rarr;</a>
+		</div>
+		<ul class="mt-3 divide-y divide-stone-100 text-sm">
+			{% for r in upcoming %}
+			<li class="flex items-center justify-between gap-3 py-2.5">
+				<div class="min-w-0">
+					<p class="truncate font-medium">{{ r.user.get_full_name|default:r.user.username|default:"Guest" }}</p>
+					<p class="text-stone-500">{{ r.date|date:"D, j M" }} at {{ r.time|time:"H:i" }}</p>
+				</div>
+				<span class="shrink-0 rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-medium">{{ r.member }} guest{{ r.member|pluralize }}</span>
+			</li>
+			{% empty %}
+			<li class="py-2.5 text-stone-500">No upcoming reservations.</li>
+			{% endfor %}
+		</ul>
+		<p class="mt-3 text-xs text-stone-500">{{ new_customers }} new customer{{ new_customers|pluralize }} in the last 30 days</p>
+	</section>
+</div>
+
+<section class="card mt-4 overflow-hidden p-0 sm:p-0">
+	<div class="flex items-baseline justify-between px-5 pt-5 sm:px-6">
+		<h2 class="text-base">Recent orders</h2>
+		<a href="{% url 'staff:orders' %}" class="text-sm">All orders &rarr;</a>
+	</div>
+	<div class="relative mt-3 overflow-x-auto">
+		<table class="w-full min-w-[560px] text-left text-sm">
+			<thead class="border-y border-stone-200 bg-stone-50 text-xs text-stone-500">
+				<tr><th class="px-5 py-2 font-medium sm:px-6">Order</th><th class="px-3 py-2 font-medium">Customer</th><th class="px-3 py-2 font-medium">Placed</th><th class="px-3 py-2 font-medium">Status</th><th class="px-5 py-2 text-right font-medium sm:px-6">Total</th></tr>
+			</thead>
+			<tbody class="divide-y divide-stone-100">
+				{% for order in recent_orders %}
+				<tr class="hover:bg-stone-50">
+					<td class="px-5 py-2.5 sm:px-6"><a href="{% url 'staff:order_detail' order.id %}" class="font-medium">#{{ order.id }}</a></td>
+					<td class="px-3 py-2.5">{{ order.delivery_name|default:order.customer.name }}</td>
+					<td class="px-3 py-2.5 text-stone-500">{{ order.paid_at|timesince }} ago</td>
+					<td class="px-3 py-2.5">{% include 'staff/_status.html' %}</td>
+					<td class="px-5 py-2.5 text-right tabular-nums sm:px-6">₹{{ order.amount_paid|inr }}</td>
+				</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	</div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+	// Per-bar tooltip on hover and keyboard focus; values are also in the table above
+	(function () {
+		var chart = document.getElementById('revenue-chart')
+		var tip = document.getElementById('chart-tip')
+		var svg = chart.querySelector('svg')
+		function show(hit) {
+			tip.querySelector('[data-tip=value]').textContent = hit.dataset.value
+			tip.querySelector('[data-tip=date]').textContent = hit.dataset.date
+			tip.querySelector('[data-tip=orders]').textContent = hit.dataset.orders
+			var scale = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width
+			tip.style.left = Math.min(Math.max(hit.dataset.cx * scale, 70), chart.clientWidth - 70) + 'px'
+			tip.classList.remove('hidden')
+			chart.querySelectorAll('.bar').forEach(function (b) { b.style.opacity = '' })
+			var bar = hit.previousElementSibling
+			while (bar && !bar.classList.contains('bar') && !bar.classList.contains('hit')) bar = bar.previousElementSibling
+			if (bar && bar.classList.contains('bar')) bar.style.opacity = '.75'
+		}
+		function hide() {
+			tip.classList.add('hidden')
+			chart.querySelectorAll('.bar').forEach(function (b) { b.style.opacity = '' })
+		}
+		chart.querySelectorAll('.hit').forEach(function (hit) {
+			hit.addEventListener('pointerenter', function () { show(hit) })
+			hit.addEventListener('focus', function () { show(hit) })
+			hit.addEventListener('blur', hide)
+		})
+		svg.addEventListener('pointerleave', hide)
+	})()
+</script>
+{% endblock %}

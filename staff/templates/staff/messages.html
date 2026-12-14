@@ -1,0 +1,22 @@
+{% extends 'staff/base.html' %}
+{% block title %}Messages{% endblock %}
+
+{% block content %}
+<h1 class="text-2xl">Messages</h1>
+<p class="mt-1 text-sm text-stone-500">From the contact form, newest first</p>
+
+<div class="mt-5 space-y-3">
+	{% for m in page %}
+	<article class="card p-4 sm:p-5">
+		<div class="flex flex-wrap items-baseline justify-between gap-2">
+			<p class="font-medium">{{ m.name|default:"Anonymous" }} <a href="mailto:{{ m.email }}" class="text-sm font-normal">{{ m.email }}</a></p>
+			<p class="text-xs text-stone-500">{{ m.date|date:"j M Y" }}</p>
+		</div>
+		<p class="mt-2 text-sm whitespace-pre-line text-stone-700">{{ m.desc }}</p>
+	</article>
+	{% empty %}
+	<p class="card text-center text-sm text-stone-500">No messages yet.</p>
+	{% endfor %}
+</div>
+{% include 'staff/_pagination.html' %}
+{% endblock %}

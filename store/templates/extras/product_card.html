@@ -1,0 +1,12 @@
+<article class="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white transition duration-300 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-[0_12px_32px_rgba(24,24,27,0.08)]">
+	{% include 'extras/dish_image.html' with cls='aspect-[4/3] w-full' emoji_cls='text-5xl' %}
+	<div class="flex flex-1 flex-col gap-1 p-4">
+		<span class="text-xs text-stone-500">{{product.category.name}}</span>
+		<h3 class="font-medium">{{product.name}}</h3>
+		{% if product.description %}<p class="line-clamp-2 text-sm text-stone-500">{{product.description}}</p>{% endif %}
+		<div class="mt-auto flex items-center justify-between pt-3">
+			<span class="font-semibold">₹{{product.price|floatformat:0}}</span>
+			{% include 'extras/qty_control.html' with product=product qty=product.in_cart %}
+		</div>
+	</div>
+</article>

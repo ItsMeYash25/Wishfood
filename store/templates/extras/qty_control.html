@@ -1,0 +1,9 @@
+{# Add button that becomes a - qty + stepper once the item is in the cart. Updated in place by app.js #}
+<div class="qty-control" data-product-id="{{product.id}}" data-qty="{{qty|default:0}}">
+	<button type="button" class="add btn btn-primary btn-sm" data-cart-action="add">Add</button>
+	<div class="stepper" role="group" aria-label="Quantity of {{product.name}}">
+		<button type="button" data-cart-action="remove" aria-label="Remove one">&minus;</button>
+		<span class="qty" aria-live="polite">{{qty|default:0}}</span>
+		<button type="button" data-cart-action="add" aria-label="Add one">+</button>
+	</div>
+</div>

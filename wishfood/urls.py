@@ -1,6 +1,7 @@
 from django.contrib import admin
 from django.urls import path, include
-from django.conf.urls.static import static
+from django.urls import re_path
+from django.views.static import serve
 from . import settings
 
 admin.site.site_header = "Wish-food"
@@ -13,7 +14,11 @@ urlpatterns = [
     path('', include('Home.urls')),
     path('Account/', include('Account.urls')),
     path('store/', include('store.urls')),
+    path('ai/', include('ai.urls')),
+    path('staff/', include('staff.urls')),
 
-] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    # Uploaded dish photos. Small site: Django serves them directly (only from MEDIA_ROOT).
+    re_path(r'^media/(?P<path>.*)$', serve, {'document_root': settings.MEDIA_ROOT}),
+]
 
 # handler404 = 'Home.views.error_404_view'

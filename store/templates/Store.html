@@ -1,32 +1,45 @@
 {% extends 'extras/base.html' %}
-{% block title %}Wishfood:Store{% endblock title %}
-{% load static %}
+{% block title %}Menu · Wishfood{% endblock title %}
 
 {% block content %}
+	<h1 class="page-title">Menu</h1>
 
-    <div class="row">
+	<form class="relative mt-5" method="get" action="{% url 'store' %}" role="search">
+		<span class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-stone-400">{% include 'extras/icon.html' with name='search' %}</span>
+		{% if selected_category %}<input type="hidden" name="categories" value="{{selected_category}}">{% endif %}
+		<label for="menu-q" class="sr-only">Search the menu</label>
+		<input id="menu-q" type="search" name="q" value="{{query}}" maxlength="200" class="h-12 pr-24 pl-10"
+			placeholder="Try &quot;something spicy&quot;">
+		<button class="btn btn-primary absolute top-1 right-1 min-h-10" type="submit">Search</button>
+	</form>
 
-	<div class="col-sm">
-	<div class="list-group">
-        <a href="{% url 'store' %}" class="list-group-item list-group-item-action">All-Food</a>
-        {% for categories in category %}
-        <a href="../store/?categories={{categories.id}}" class="list-group-item list-group-item-action">{{categories.name}}</a>
-        {% endfor %}
-      </div>
-	</div>
-	</div>
-	<div class="row mx-auto">
+	<nav class="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1" aria-label="Categories">
+		<a href="{% url 'store' %}{% if query %}?q={{query|urlencode}}{% endif %}"
+			class="shrink-0 rounded-full border px-3.5 py-1.5 text-sm hover:no-underline {% if not selected_category %}border-stone-900 bg-stone-900 text-white{% else %}border-stone-300 bg-white text-stone-700 hover:border-stone-400{% endif %}">All</a>
+		{% for categories in category %}
+		<a href="{% url 'store' %}?categories={{categories.id}}{% if query %}&q={{query|urlencode}}{% endif %}"
+			class="shrink-0 rounded-full border px-3.5 py-1.5 text-sm hover:no-underline {% if selected_category == categories.id|stringformat:'s' %}border-stone-900 bg-stone-900 text-white{% else %}border-stone-300 bg-white text-stone-700 hover:border-stone-400{% endif %}">{{categories.name}}</a>
+		{% endfor %}
+	</nav>
+
+	{% if query %}
+	<p class="mt-5 text-sm text-stone-500">
+		{{products|length}} match{{products|length|pluralize:"es"}} for <strong class="text-stone-900">"{{query}}"</strong>
+		&middot; <a href="{% url 'store' %}{% if selected_category %}?categories={{selected_category}}{% endif %}">Clear</a>
+	</p>
+	{% endif %}
+
+	{% if products %}
+	<div class="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
 		{% for product in products %}
-			<div class="col-lg-4">
-				<img class="thumbnail" src="{{product.imgURL}}">
-				<div class="box-element product">
-					<h6><strong>{{product}}</strong></h6>
-					<hr>
-					<button data-product={{product.id}} data-action="add" class="btn btn-outline-secondary add-btn update-cart">Add to Cart</button>
-					<h4 style="display: inline-block; float: right"><strong>${{product.price|floatformat:2}}</strong></h4>
-				</div>
-			</div>
+			{% include 'extras/product_card.html' %}
 		{% endfor %}
 	</div>
+	{% else %}
+	<div class="card mt-6 text-center">
+		<p class="font-medium">Nothing on the menu matches that.</p>
+		<p class="mt-1 text-sm text-stone-500">Try different words{% if user.is_authenticated %}, or ask the AI assistant{% endif %}.</p>
+		<a class="btn btn-secondary mt-4" href="{% url 'store' %}">See the full menu</a>
+	</div>
+	{% endif %}
 {% endblock content %}
-

@@ -1,0 +1,37 @@
+{% extends 'legal/base.html' %}
+{% block title %}Cancellation & Refund Policy · Wishfood{% endblock %}
+{% block legal_title %}Cancellation &amp; Refund Policy{% endblock %}
+
+{% block legal_body %}
+<p>We cook every order fresh, so cancellations work a little differently from shopping for packaged goods. Here's how
+we handle cancellations, problems with orders and refunds.</p>
+
+<h2>Cancelling an order</h2>
+<ul>
+	<li><strong>Before we start cooking:</strong> <a href="{% url 'contact' %}">contact us</a> straight away with your order
+		number. If your order still shows as "Paid" under My orders (not yet "Preparing"), we'll cancel it and refund you
+		in full.</li>
+	<li><strong>Once your order is being prepared or is on its way:</strong> we usually can't cancel it, because the food
+		has already been made for you.</li>
+</ul>
+
+<h2>When we cancel</h2>
+<p>If a dish runs out, we can't deliver to your address, or we can't fulfil your order for any other reason, we'll cancel
+it and refund the full amount.</p>
+
+<h2>Problems with your order</h2>
+<p>If something is missing, wrong or not up to standard, please tell us within 24 hours of delivery, with your order
+number and, where possible, a photo. We'll put it right with a replacement or a full or partial refund, depending on
+the problem.</p>
+
+<h2>Payment problems</h2>
+<p>If money left your account but your order didn't go through, or your cart changed while you were paying, we'll
+contact you. Any amount you paid without receiving an order is refunded in full.</p>
+
+<h2>How refunds are paid</h2>
+<ul>
+	<li>Refunds go back to the original payment method through Razorpay. We don't refund in cash.</li>
+	<li>We start the refund as soon as it's approved. Banks and UPI apps usually take 5 to 7 business days to show it.</li>
+	<li>If you haven't received it after that, contact us and we'll share the refund reference so your bank can trace it.</li>
+</ul>
+{% endblock %}

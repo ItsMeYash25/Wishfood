@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+{% load static assets %}
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="csrf-token" content="{{ csrf_token }}">
+	<meta name="robots" content="noindex">
+	<link rel="stylesheet" href="{% asset 'css/app.css' %}">
+	<link rel="icon" type="image/svg+xml" href="{% static 'images/wishfood-mark.svg' %}">
+	<title>{% block title %}Staff{% endblock %} · Wishfood staff</title>
+</head>
+
+<body class="min-h-screen md:flex">
+	<aside id="staff-nav" class="hidden w-full shrink-0 flex-col border-b border-stone-200 bg-white md:sticky md:top-0 md:flex md:h-screen md:w-60 md:border-r md:border-b-0">
+		<div class="flex h-16 items-center justify-between px-5">
+			{% include 'extras/logo.html' with suffix='Staff' %}
+		</div>
+		<nav class="flex flex-col gap-0.5 px-3 pb-4 text-sm" aria-label="Staff">
+			{% with s=section %}
+			<a href="{% url 'staff:dashboard' %}" class="rounded-lg px-3 py-2 hover:no-underline {% if s == 'dashboard' %}bg-stone-100 font-medium text-stone-900{% else %}text-stone-600 hover:bg-stone-50 hover:text-stone-900{% endif %}">Dashboard</a>
+			<a href="{% url 'staff:board' %}" class="rounded-lg px-3 py-2 hover:no-underline {% if s == 'board' %}bg-stone-100 font-medium text-stone-900{% else %}text-stone-600 hover:bg-stone-50 hover:text-stone-900{% endif %}">Kitchen board</a>
+			<a href="{% url 'staff:orders' %}" class="rounded-lg px-3 py-2 hover:no-underline {% if s == 'orders' %}bg-stone-100 font-medium text-stone-900{% else %}text-stone-600 hover:bg-stone-50 hover:text-stone-900{% endif %}">Orders</a>
+			<a href="{% url 'staff:menu' %}" class="rounded-lg px-3 py-2 hover:no-underline {% if s == 'menu' %}bg-stone-100 font-medium text-stone-900{% else %}text-stone-600 hover:bg-stone-50 hover:text-stone-900{% endif %}">Menu</a>
+			<a href="{% url 'staff:reservations' %}" class="rounded-lg px-3 py-2 hover:no-underline {% if s == 'reservations' %}bg-stone-100 font-medium text-stone-900{% else %}text-stone-600 hover:bg-stone-50 hover:text-stone-900{% endif %}">Reservations</a>
+			<a href="{% url 'staff:customers' %}" class="rounded-lg px-3 py-2 hover:no-underline {% if s == 'customers' %}bg-stone-100 font-medium text-stone-900{% else %}text-stone-600 hover:bg-stone-50 hover:text-stone-900{% endif %}">Customers</a>
+			<a href="{% url 'staff:messages' %}" class="rounded-lg px-3 py-2 hover:no-underline {% if s == 'messages' %}bg-stone-100 font-medium text-stone-900{% else %}text-stone-600 hover:bg-stone-50 hover:text-stone-900{% endif %}">Messages</a>
+			{% endwith %}
+		</nav>
+		<div class="mt-auto border-t border-stone-200 px-5 py-4 text-sm">
+			<p class="truncate text-stone-500">{{ user.username }}</p>
+			<div class="mt-2 flex flex-col gap-1">
+				<a href="{% url 'index' %}">View site</a>
+				{% if user.is_superuser %}<a href="{% url 'admin:index' %}">Django admin</a>{% endif %}
+				<a href="{% url 'logout' %}">Log out</a>
+			</div>
+		</div>
+	</aside>
+
+	<div class="min-w-0 flex-1">
+		<header class="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-stone-200 bg-white/90 px-4 backdrop-blur md:hidden">
+			{% include 'extras/logo.html' with suffix='Staff' %}
+			<button id="staff-nav-toggle" class="btn btn-ghost size-10 px-0" aria-controls="staff-nav" aria-expanded="false" aria-label="Open navigation">
+				{% include 'extras/icon.html' with name='menu' %}
+			</button>
+		</header>
+
+		<div id="toasts" aria-live="polite"
+			class="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col gap-2 sm:inset-x-auto sm:top-4 sm:right-4 sm:bottom-auto sm:w-80">
+			{% for message in messages %}
+			<div class="toast {{message.tags}}" role="status"><p>{{message}}</p><button type="button" aria-label="Dismiss">&times;</button></div>
+			{% endfor %}
+		</div>
+
+		<main class="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+			{% block content %}{% endblock %}
+		</main>
+	</div>
+
+	<script>
+		(function () {
+			var nav = document.getElementById('staff-nav')
+			var toggle = document.getElementById('staff-nav-toggle')
+			toggle.addEventListener('click', function () {
+				var open = nav.classList.toggle('hidden') === false
+				nav.classList.toggle('flex', open)
+				toggle.setAttribute('aria-expanded', open)
+			})
+			document.querySelectorAll('#toasts .toast').forEach(function (toast) {
+				var dismiss = function () { toast.classList.add('hide'); setTimeout(function () { toast.remove() }, 300) }
+				toast.querySelector('button').addEventListener('click', dismiss)
+				setTimeout(dismiss, 5000)
+			})
+		})()
+	</script>
+	{% block scripts %}{% endblock %}
+</body>
+
+</html>

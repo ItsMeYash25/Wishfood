@@ -1,0 +1,29 @@
+{% extends 'extras/base.html' %}
+{% block title %}Photo credits · Wishfood{% endblock title %}
+
+{% block content %}
+<div class="mx-auto max-w-2xl">
+	<h1 class="page-title">Photo credits</h1>
+	<p class="mt-2 text-zinc-500">Many dish photos on our menu were shared by photographers on
+		<a href="https://unsplash.com/?utm_source=wishfood&amp;utm_medium=referral" target="_blank" rel="noopener">Unsplash</a> and
+		<a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>. Thank you!</p>
+	<ul class="card mt-6 divide-y divide-zinc-100 py-2 text-sm sm:py-2">
+		{% for dish in dishes %}
+		<li class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2.5">
+			<span class="font-medium">{{ dish.name }}</span>
+			<span class="text-zinc-500">
+				Photo by <a href="{{ dish.img_credit_url }}" target="_blank" rel="noopener">{{ dish.img_credit }}</a>
+				{% if dish.img_source == 'wikimedia' %}
+					{% if dish.img_license %}· {% if dish.img_license_url %}<a href="{{ dish.img_license_url }}" target="_blank" rel="noopener license">{{ dish.img_license }}</a>{% else %}{{ dish.img_license }}{% endif %}{% endif %}
+					· via <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>
+				{% else %}
+					on <a href="https://unsplash.com/?utm_source=wishfood&amp;utm_medium=referral" target="_blank" rel="noopener">Unsplash</a>
+				{% endif %}
+			</span>
+		</li>
+		{% empty %}
+		<li class="py-2.5 text-zinc-500">All photos on the menu are our own.</li>
+		{% endfor %}
+	</ul>
+</div>
+{% endblock content %}

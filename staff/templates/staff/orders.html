@@ -1,0 +1,72 @@
+{% extends 'staff/base.html' %}
+{% load staff_tags %}
+{% block title %}Orders{% endblock %}
+
+{% block content %}
+<div class="flex flex-wrap items-baseline justify-between gap-2">
+	<h1 class="text-2xl">Orders</h1>
+	<p class="text-sm text-stone-500">{{ page.paginator.count }} order{{ page.paginator.count|pluralize }} &middot; ₹{{ matching_revenue|inr }}</p>
+</div>
+
+<form method="get" class="mt-5 flex flex-wrap items-end gap-2">
+	<div class="w-full sm:w-64">
+		<label for="q" class="sr-only">Search</label>
+		<input id="q" type="search" name="q" value="{{ q }}" placeholder="Order #, name, phone or payment id">
+	</div>
+	<div>
+		<label for="status" class="sr-only">Status</label>
+		<select id="status" name="status">
+			<option value="">All statuses</option>
+			{% for value, label in statuses %}<option value="{{ value }}" {% if value == status %}selected{% endif %}>{{ label }}</option>{% endfor %}
+		</select>
+	</div>
+	<div class="flex w-full items-center gap-2 sm:w-auto">
+		<label for="from" class="mb-0 text-sm text-stone-500">From</label>
+		<input id="from" type="date" name="from" value="{{ date_from }}" class="min-w-0 flex-1 sm:w-40 sm:flex-none">
+		<label for="to" class="mb-0 text-sm text-stone-500">to</label>
+		<input id="to" type="date" name="to" value="{{ date_to }}" class="min-w-0 flex-1 sm:w-40 sm:flex-none">
+	</div>
+	<button class="btn btn-primary" type="submit">Filter</button>
+	{% if q or status or date_from or date_to %}<a class="btn btn-ghost" href="{% url 'staff:orders' %}">Clear</a>{% endif %}
+</form>
+
+<div class="card mt-4 overflow-hidden p-0 sm:p-0">
+	<div class="relative overflow-x-auto">
+		<table class="w-full min-w-[760px] text-left text-sm">
+			<thead class="border-b border-stone-200 bg-stone-50 text-xs text-stone-500">
+				<tr>
+					<th class="px-4 py-2 font-medium">Order</th><th class="px-3 py-2 font-medium">Customer</th><th class="px-3 py-2 font-medium">Area</th>
+					<th class="px-3 py-2 font-medium">Placed</th><th class="px-3 py-2 text-right font-medium">Items</th><th class="px-3 py-2 text-right font-medium">Total</th>
+					<th class="px-4 py-2 font-medium">Status</th>
+				</tr>
+			</thead>
+			<tbody class="divide-y divide-stone-100">
+				{% for order in page %}
+				<tr class="hover:bg-stone-50">
+					<td class="px-4 py-2.5"><a href="{% url 'staff:order_detail' order.id %}" class="font-medium">#{{ order.id }}</a></td>
+					<td class="px-3 py-2.5"><span class="block">{{ order.delivery_name|default:order.customer.name|default:"—" }}</span><span class="text-xs text-stone-500">{{ order.phone }}</span></td>
+					<td class="px-3 py-2.5 text-stone-600">{{ order.area|default:"—" }}</td>
+					<td class="px-3 py-2.5 whitespace-nowrap text-stone-600">{{ order.paid_at|date:"j M, H:i"|default:"—" }}</td>
+					<td class="px-3 py-2.5 text-right tabular-nums">{{ order.items|default:0 }}</td>
+					<td class="px-3 py-2.5 text-right tabular-nums">₹{{ order.amount_paid|inr }}</td>
+					<td class="px-4 py-2">
+						<form method="post" action="{% url 'staff:order_status' order.id %}" class="flex items-center gap-2">
+							{% csrf_token %}
+							<input type="hidden" name="next" value="{{ request.get_full_path }}">
+							<label for="s{{ order.id }}" class="sr-only">Status of order {{ order.id }}</label>
+							<select id="s{{ order.id }}" name="status" class="w-44 py-1.5 text-sm" onchange="this.form.submit()">
+								{% for value, label in statuses %}<option value="{{ value }}" {% if value == order.status %}selected{% endif %}>{{ label }}</option>{% endfor %}
+							</select>
+							<noscript><button class="btn btn-secondary btn-sm">Save</button></noscript>
+						</form>
+					</td>
+				</tr>
+				{% empty %}
+				<tr><td colspan="7" class="px-4 py-8 text-center text-stone-500">No orders match these filters.</td></tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	</div>
+</div>
+{% include 'staff/_pagination.html' %}
+{% endblock %}

@@ -1,55 +1,94 @@
 {% extends 'extras/base.html' %}
-{% block title %}Wishfood{% endblock title %}
-{% load static %}
-{% block content %}
+{% block title %}Wishfood: fresh food, delivered{% endblock title %}
 
-<div class="card shadow p-3 mb-5 bg-white rounded">
-    <div class="text-center">
-        <h2>Table Reservation</h2>
-    </div><hr>
-    <div class="card-body" id="tablereserver">
-       {% if messages %}
-      {% for message in messages %}
-      <div class="alert alert-{{message.tags}} alert-dismissible fade show" role="alert">
-        <strong>{{message}}</strong>
-        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      {% endfor %}
-      {% endif %}
-    <form action="{% url 'index' %}" method="POST">
-        {% csrf_token %}
-        <div class="form-group row">
-				<label class="col-sm-2 col-form-label" for="Date">Enter Date: </label>
-        <div class="col-sm-10">
-          <input class="form-control" type="date" name="date" placeholder="Date.." required>
-        </div>
+{% block content %}
+<section aria-labelledby="hero-title" class="relative py-6 sm:py-10">
+	<div aria-hidden="true" class="pointer-events-none absolute -inset-x-4 -top-24 bottom-0 -z-10 bg-[radial-gradient(var(--color-zinc-200)_1px,transparent_1px)] bg-size-[22px_22px] mask-[radial-gradient(ellipse_70%_60%_at_20%_30%,black,transparent)] sm:-inset-x-6"></div>
+	<div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14">
+		<div class="flex flex-col gap-6">
+			<span class="inline-flex w-fit items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-medium text-brand-800">
+				<span aria-hidden="true" class="size-1.5 rounded-full bg-brand-600"></span>100% vegetarian kitchen
+			</span>
+			<h1 id="hero-title" class="text-4xl leading-[1.1] font-semibold tracking-tight text-balance text-zinc-900 sm:text-5xl">
+				Food you'll wish for, <span class="text-brand-700">delivered hot.</span>
+			</h1>
+			<p class="max-w-xl text-base leading-7 text-zinc-600 sm:text-lg sm:leading-8">Punjabi, South-Indian, Indo-Chinese and street food favourites. Describe what you're craving and our AI search finds it.</p>
+			<form class="flex max-w-xl gap-2" method="get" action="{% url 'store' %}" role="search">
+				<label for="hero-q" class="sr-only">Search the menu</label>
+				<input id="hero-q" type="search" name="q" maxlength="200" placeholder="Try &quot;something spicy&quot;" class="h-11">
+				<button class="btn btn-primary h-11 px-5" type="submit">Search</button>
+			</form>
+			<div class="flex flex-wrap items-center gap-3">
+				<a href="{% url 'store' %}" class="btn btn-secondary h-11 px-5">Browse the menu</a>
+				<a href="#reserve" class="text-link text-sm">Reserve a table</a>
 			</div>
-			<div class="form-group row">
-				<label class="col-sm-2 col-form-label" for="Time">Enter Time: </label>
-        <div class="col-sm-10">
-          <input class="form-control" type="time" min="09:00" max="22:00" name="time" placeholder="Time.." required>
-        </div>
+		</div>
+		{% with dish=featured.0 %}{% if dish %}
+		<a href="{% url 'store' %}?q={{ dish.name|urlencode }}"
+			class="group flex flex-col gap-4 rounded-3xl border border-zinc-200 bg-white/80 p-3 shadow-[0_20px_50px_rgba(24,24,27,0.08)] backdrop-blur transition duration-300 hover:-translate-y-1 hover:text-zinc-900 hover:no-underline hover:shadow-[0_24px_60px_rgba(24,24,27,0.12)]">
+			{% include 'extras/dish_image.html' with product=dish cls='aspect-[4/3] w-full rounded-2xl' emoji_cls='text-6xl' %}
+			<div class="flex flex-col gap-2 px-3 pb-3">
+				<span class="text-xs font-semibold tracking-wider text-brand-700 uppercase">Most loved this month</span>
+				<span class="text-xl leading-snug font-semibold text-zinc-900 transition-colors group-hover:text-brand-700">{{ dish.name }}</span>
+				<span class="line-clamp-2 text-sm text-zinc-600">{{ dish.description }}</span>
+				<span class="mt-1 flex items-center justify-between text-xs text-zinc-500">
+					<span>{{ dish.category.name }} · ₹{{ dish.price|floatformat:0 }}</span>
+					<span class="flex items-center gap-1 font-semibold text-brand-700">Order now
+						<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-0.5"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+					</span>
+				</span>
 			</div>
-			<div class="form-group row">
-				<label class="col-sm-2 col-form-label" for="Time">Enter Party size: </label>
-        <div class="col-sm-10">
-          <select class="custom-select" name="member" required>
-                      <option value="1">1 Person</option>
-                      <option value="2">2 Person</option>
-                      <option value="3">3 Person</option>
-                      <option value="4">4 Person</option>
-                      <option value="5">5 Person</option>
-                      <option value="6">6 Person</option>
-                  </select>
-        </div>
+		</a>
+		{% endif %}{% endwith %}
+	</div>
+</section>
+
+<div class="mt-14 grid gap-6 sm:mt-20 lg:grid-cols-[1fr_340px] lg:items-start">
+	<section>
+		<div class="mb-6 flex flex-wrap items-end justify-between gap-2">
+			<h2 class="section-title">Popular right now</h2>
+			<a href="{% url 'store' %}" class="text-link py-1 text-sm">Full menu</a>
+		</div>
+		<div class="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-2">
+			{% for product in featured|slice:"1:" %}
+				{% include 'extras/product_card.html' %}
+			{% endfor %}
+		</div>
+	</section>
+
+	<section class="card" id="reserve">
+		<h2 class="section-title">Reserve a table</h2>
+		<p class="mt-1 mb-5 text-sm text-stone-500">Open daily 09:00 to 22:00, up to 6 guests.</p>
+		{% if form.non_field_errors %}<p class="field-error mb-4">{{form.non_field_errors|join:" "}}</p>{% endif %}
+		<form action="{% url 'index' %}#reserve" method="POST" class="space-y-4">
+			{% csrf_token %}
+			<div>
+				<label for="r-date">Date</label>
+				<input id="r-date" type="date" name="date" min="{{today}}" value="{{form.date.value|default_if_none:''}}" required>
+				{% for error in form.date.errors %}<p class="field-error">{{error}}</p>{% endfor %}
 			</div>
-    </div><hr>
-    <div class="text-center">
-        <button type="submit" class="btn btn-outline-secondary add-btn">Reserve</button>        
-    </div>
-    </form>
+			<div class="grid grid-cols-2 gap-3">
+				<div>
+					<label for="r-time">Time</label>
+					<input id="r-time" type="time" name="time" min="09:00" max="22:00" value="{{form.time.value|default_if_none:''}}" required>
+					{% for error in form.time.errors %}<p class="field-error">{{error}}</p>{% endfor %}
+				</div>
+				<div>
+					<label for="r-member">Guests</label>
+					<select id="r-member" name="member" required>
+						{% for n in "123456" %}
+						<option value="{{n}}" {% if form.member.value|stringformat:'s' == n %}selected{% elif not form.member.value and n == '2' %}selected{% endif %}>{{n}}</option>
+						{% endfor %}
+					</select>
+					{% for error in form.member.errors %}<p class="field-error">{{error}}</p>{% endfor %}
+				</div>
+			</div>
+			{% if user.is_authenticated %}
+			<button type="submit" class="btn btn-primary w-full">Reserve</button>
+			{% else %}
+			<a href="{% url 'login' %}" class="btn btn-secondary w-full">Sign in to reserve</a>
+			{% endif %}
+		</form>
+	</section>
 </div>
 {% endblock content %}
-

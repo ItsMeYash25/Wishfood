@@ -1,100 +1,195 @@
 <!DOCTYPE html>
-{% load static %}
+{% load static assets %}
 <html lang="en">
 
 <head>
 	<meta charset="UTF-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<script>document.documentElement.classList.add('js')</script>
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="stylesheet" href="{% static '/css/bootstrap.min.css' %}">
-	<link rel="stylesheet" href="{% static '/css/main.css' %}">
-	<script type="text/javascript">
-		var user = '{{request.user}}'
-
-		function getCookie(name) {
-			let cookieValue = null;
-			if (document.cookie && document.cookie !== '') {
-				const cookies = document.cookie.split(';');
-				for (let i = 0; i < cookies.length; i++) {
-					const cookie = cookies[i].trim();
-					// Does this cookie string begin with the name we want?
-					if (cookie.substring(0, name.length + 1) === (name + '=')) {
-						cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
-						break;
-					}
-				}
-			}
-			return cookieValue;
-		}
-		var csrftoken = getCookie('csrftoken');
-	</script>
-	
-	<title>{% block title %}{% endblock title %}</title>
+	<meta name="theme-color" content="#ffffff">
+	<meta name="csrf-token" content="{{ csrf_token }}">
+	<meta name="description" content="Wishfood: order freshly made vegetarian food online, find dishes with AI search, and reserve a table.">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="{% asset 'css/app.css' %}">
+	<link rel="icon" type="image/svg+xml" href="{% static 'images/wishfood-mark.svg' %}">
+	<title>{% block title %}Wishfood{% endblock title %}</title>
 </head>
 
-<body>
+<body class="flex min-h-screen flex-col" data-authenticated="{{ user.is_authenticated|yesno:'true,false' }}">
+	<a href="#content" class="sr-only z-50 rounded-lg bg-zinc-900 px-3 py-2 text-sm text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-4">Skip to content</a>
+	{% if demo_mode %}
+	<div class="border-b border-brand-100 bg-brand-50 text-brand-900" role="note">
+		<p class="mx-auto max-w-5xl px-4 py-2 text-center text-xs leading-5 sm:px-6 sm:text-sm">
+			<strong class="font-semibold">Portfolio demo.</strong> Orders aren't real and nothing is delivered. Payments run in
+			Razorpay test mode, so use <a href="https://razorpay.com/docs/payments/payments/test-card-details/" target="_blank" rel="noopener" class="font-medium underline underline-offset-2">test payment details</a>, never a real card.
+		</p>
+	</div>
+	{% endif %}
 
-	<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-		<a class="navbar-brand" href="{% url 'index' %}">WishFood</a>
-		<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
-			aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-			<span class="navbar-toggler-icon"></span>
-		</button>
+	{% with path=request.path %}
+	{# Floating, rounded navigation bar (same design as the mansi-portfolio header). On phones the bar grows #}
+	{# downward to hold the menu; search takes over the bar in place. Behaviour lives in static/js/app.js. #}
+	<header class="site-header sticky top-0 z-40 pt-3" data-header>
+		<div class="mx-auto w-full max-w-5xl px-4 sm:px-6">
+			<div class="header-shell">
+				<div class="header-row flex h-14 items-center gap-2 pr-2 pl-2.5 transition-opacity duration-200 sm:pl-3">
+					<div class="mr-auto">{% include 'extras/logo.html' with subtitle=True %}</div>
 
-		<div class="collapse navbar-collapse" id="navbarSupportedContent">
-			<ul class="navbar-nav mr-auto">
-				<li class="nav-item active">
-					<a class="nav-link" href="{% url 'index' %}">Home<span class="sr-only">(current)</span></a>
-				</li>
-				<li class="nav-item active">
-					<a class="nav-link" href="{% url 'contact' %}">Contact-us<span class="sr-only">(current)</span></a>
-				</li>
-				{% if user.is_authenticated %}
-				<li class="nav-item active">
-					<a class="nav-link" href="{% url 'store' %}">Menu<span class="sr-only">(current)</span></a>
-				</li>
-				{% endif %}
-			</ul>
-			<div class="form-inline my-2 my-lg-0">
-				{% if user.is_authenticated %}
-				<!-- Example single danger button -->
-				<div class="btn-group mr-2">
-					<button type="button" class="btn btn-warning dropdown-toggle" data-toggle="dropdown"
-						aria-haspopup="true" aria-expanded="false">
-						{{user}}
-					</button>
-					<div class="dropdown-menu">
-						<a class="dropdown-item" href="{% url 'change_password' %}">Change Password</a>
+					<nav aria-label="Primary" class="relative hidden items-center p-1 md:flex" data-nav>
+						<span class="nav-pill" aria-hidden="true" data-nav-pill></span>
+						<a href="{% url 'index' %}" class="nav-link" {% if path == '/' %}aria-current="page"{% endif %}>Home</a>
+						<a href="{% url 'store' %}" class="nav-link" {% if path == '/store/' %}aria-current="page"{% endif %}>Menu</a>
+						{% if user.is_authenticated %}<a href="{% url 'orders' %}" class="nav-link" {% if path == '/store/orders' %}aria-current="page"{% endif %}>Orders</a>{% endif %}
+						<a href="{% url 'contact' %}" class="nav-link" {% if path == '/contact-us' %}aria-current="page"{% endif %}>Contact</a>
+					</nav>
+
+					<div class="ml-auto flex items-center gap-1 md:ml-3">
+						<button type="button" aria-label="Search the menu (Ctrl+K)" title="Search (Ctrl+K)" aria-expanded="false" data-search-open
+							class="flex size-10 cursor-pointer items-center justify-center rounded-full text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-900">
+							{% include 'extras/icon.html' with name='search' %}
+						</button>
+						{% if user.is_authenticated %}
+						<a href="{% url 'cart' %}" class="relative flex size-10 items-center justify-center rounded-full text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-900" aria-label="Cart">
+							{% include 'extras/icon.html' with name='cart' %}
+							<span class="cart-badge" id="cart-count" data-count="{{cartItem}}">{{cartItem}}</span>
+						</a>
+						<details class="user-menu relative hidden md:block">
+							<summary class="flex size-10 cursor-pointer list-none items-center justify-center rounded-full hover:bg-zinc-100 [&::-webkit-details-marker]:hidden" aria-label="Account menu">
+								<span class="flex size-8 items-center justify-center rounded-full bg-zinc-900 text-xs font-semibold text-white uppercase">{{user.username|first}}</span>
+							</summary>
+							<div class="absolute right-0 mt-3 w-56 rounded-2xl border border-zinc-200 bg-white p-1.5 text-sm shadow-[0_12px_40px_rgba(24,24,27,0.12)]">
+								<p class="truncate px-3 py-2 text-zinc-500">{{user.username}}</p>
+								<a href="{% url 'orders' %}" class="block rounded-xl px-3 py-2 text-zinc-700 hover:bg-zinc-50 hover:text-zinc-900">My orders</a>
+								{% if user.is_staff %}<a href="{% url 'staff:dashboard' %}" class="block rounded-xl px-3 py-2 font-medium text-brand-700 hover:bg-brand-50">Staff portal</a>{% endif %}
+								<a href="{% url 'logout' %}" class="block rounded-xl px-3 py-2 text-zinc-700 hover:bg-zinc-50 hover:text-zinc-900">Log out</a>
+							</div>
+						</details>
+						{% else %}
+						<a href="{% url 'login' %}" class="btn btn-primary ml-1 hidden rounded-full md:inline-flex">Sign in</a>
+						{% endif %}
+						<button type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-menu-button
+							class="flex size-10 cursor-pointer items-center justify-center rounded-full text-zinc-900 transition-colors hover:bg-zinc-100 md:hidden">
+							<span aria-hidden="true" class="menu-icon relative block h-2.5 w-5"><span></span><span></span></span>
+						</button>
 					</div>
 				</div>
-				<a href="{% url 'logout' %}" class="btn btn-warning mr-1">Logout</a>
-				<a href="{% url 'cart' %}">
-					<img id="cart-icon" src="{% static 'images/cart.png' %}">
-				</a>
-				<p id="cart" class="text-light">{{cartItem}}</p>
-				{% else %}
-				<a href="{% url 'login' %}" class="btn btn-warning mr-1">Login</a>
-				<a href="{% url 'signup' %}" class="btn btn-warning">Signup</a>
-				{% endif %}
+
+				<form class="header-search" action="{% url 'store' %}" method="get" role="search" inert data-search>
+					<span class="pl-1 text-zinc-400">{% include 'extras/icon.html' with name='search' %}</span>
+					<label for="header-q" class="sr-only">Search the menu</label>
+					<input id="header-q" name="q" type="search" maxlength="200" autocomplete="off" placeholder="Search dishes, e.g. &quot;something spicy&quot;"
+						class="min-w-0 flex-1 border-0 bg-transparent px-1 shadow-none focus:ring-0 [&::-webkit-search-cancel-button]:hidden">
+					<button type="button" aria-label="Close search" data-search-close
+						class="flex size-10 cursor-pointer items-center justify-center rounded-full text-zinc-700 hover:bg-zinc-100">
+						{% include 'extras/icon.html' with name='close' %}
+					</button>
+				</form>
+
+				<div id="mobile-menu" class="mobile-menu" inert data-menu>
+					<div class="overflow-hidden">
+						<nav aria-label="Mobile" class="flex flex-col gap-1 border-t border-zinc-100 px-3 pt-3 pb-4">
+							<a href="{% url 'index' %}" class="mobile-link" {% if path == '/' %}aria-current="page"{% endif %}>Home</a>
+							<a href="{% url 'store' %}" class="mobile-link" {% if path == '/store/' %}aria-current="page"{% endif %}>Menu</a>
+							{% if user.is_authenticated %}<a href="{% url 'orders' %}" class="mobile-link" {% if path == '/store/orders' %}aria-current="page"{% endif %}>My orders</a>{% endif %}
+							<a href="{% url 'contact' %}" class="mobile-link" {% if path == '/contact-us' %}aria-current="page"{% endif %}>Contact</a>
+							{% if user.is_authenticated %}
+							<div class="mt-2 border-t border-zinc-100 pt-2">
+								<p class="px-3 py-2 text-sm text-zinc-500">Signed in as <span class="font-medium text-zinc-900">{{ user.username }}</span></p>
+								{% if user.is_staff %}<a href="{% url 'staff:dashboard' %}" class="mobile-link block font-medium text-brand-700">Staff portal</a>{% endif %}
+								<a href="{% url 'logout' %}" class="mobile-link block">Log out</a>
+							</div>
+							{% else %}
+							<div class="mt-2 border-t border-zinc-100 pt-3">
+								<a href="{% url 'login' %}" class="btn btn-primary w-full">Sign in</a>
+							</div>
+							{% endif %}
+						</nav>
+					</div>
+				</div>
 			</div>
 		</div>
-	</nav>
+	</header>
+	{% endwith %}
 
-	<div class="container">
-		<br>
+	<div id="toasts" aria-live="polite"
+		class="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col gap-2 sm:inset-x-auto sm:top-20 sm:right-4 sm:bottom-auto sm:w-80">
+		{% for message in messages %}
+		<div class="toast {{message.tags}}" role="status"><p>{{message}}</p><button type="button" aria-label="Dismiss">&times;</button></div>
+		{% endfor %}
+	</div>
+
+	<main id="content" class="mx-auto w-full max-w-5xl flex-1 px-4 pt-6 pb-12 sm:px-6 sm:pt-8 sm:pb-16">
 		{% block content %}
 		{% endblock content %}
-	</div>
-	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-	<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
-		integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
-		crossorigin="anonymous"></script>
-	<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"
-		integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6"
-		crossorigin="anonymous"></script>
-	<script type="text/javascript" src="{% static 'js/cart.js' %}"></script>
-	
-	
+	</main>
+
+	<footer class="mt-8 border-t border-zinc-200 bg-zinc-50">
+		<div class="mx-auto grid w-full max-w-5xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
+			<div class="flex max-w-sm flex-col gap-3 sm:col-span-2 lg:col-span-1">
+				{% include 'extras/logo.html' with small=True %}
+				<p class="text-sm leading-6 text-zinc-600">Freshly made Punjabi, South-Indian, Indo-Chinese and street food, delivered to your door. 100% vegetarian.</p>
+			</div>
+			<nav aria-labelledby="footer-explore" class="flex flex-col gap-3">
+				<h2 id="footer-explore" class="footer-heading">Explore</h2>
+				<a href="{% url 'store' %}" class="footer-link">Menu</a>
+				{% if user.is_authenticated %}<a href="{% url 'orders' %}" class="footer-link">My orders</a>{% endif %}
+				<a href="{% url 'index' %}#reserve" class="footer-link">Reserve a table</a>
+			</nav>
+			<nav aria-labelledby="footer-visit" class="flex flex-col gap-3">
+				<h2 id="footer-visit" class="footer-heading">Visit</h2>
+				<span class="text-sm text-zinc-600">Open daily, 09:00 to 22:00</span>
+				<a href="{% url 'contact' %}" class="footer-link">Contact us</a>
+				<a href="{% url 'photo_credits' %}" class="footer-link">Photo credits</a>
+			</nav>
+		</div>
+		<div class="border-t border-zinc-200">
+			<div class="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-5 text-xs text-zinc-500 sm:px-6 {% if user.is_authenticated %}pb-20 sm:pb-5{% endif %}">
+				<p>&copy; {% now "Y" %} Wishfood · Pure veg kitchen</p>
+				<nav aria-label="Legal" class="flex flex-wrap gap-x-4 gap-y-1">
+					<a href="{% url 'privacy' %}" class="text-zinc-500 hover:text-brand-700">Privacy</a>
+					<a href="{% url 'terms' %}" class="text-zinc-500 hover:text-brand-700">Terms</a>
+					<a href="{% url 'refunds' %}" class="text-zinc-500 hover:text-brand-700">Refunds</a>
+					<a href="{% url 'delivery' %}" class="text-zinc-500 hover:text-brand-700">Delivery</a>
+				</nav>
+			</div>
+		</div>
+	</footer>
+
+	{% if user.is_authenticated %}
+	<button id="chat-toggle" type="button" aria-controls="chat-panel" aria-expanded="false"
+		class="btn fixed right-4 bottom-4 z-30 h-12 rounded-full bg-zinc-900 px-5 text-white shadow-lg hover:bg-black hover:text-white">
+		{% include 'extras/icon.html' with name='sparkles' %}<span>Ask AI</span>
+	</button>
+	<section id="chat-panel" role="dialog" aria-label="Wishfood menu assistant"
+		class="fixed inset-0 z-50 hidden flex-col bg-white sm:inset-auto sm:right-4 sm:bottom-20 sm:h-[min(540px,calc(100vh-7rem))] sm:w-96 sm:rounded-3xl sm:border sm:border-zinc-200 sm:shadow-[0_12px_40px_rgba(24,24,27,0.12)]">
+		<div class="flex items-center justify-between border-b border-stone-200 px-4 py-3">
+			<div>
+				<p class="font-semibold">Menu assistant</p>
+				<p class="text-xs text-stone-500">Finds dishes on our menu for you</p>
+			</div>
+			<button type="button" id="chat-close" class="btn btn-ghost size-9 px-0" aria-label="Close assistant">{% include 'extras/icon.html' with name='close' %}</button>
+		</div>
+		<div id="chat-log" class="flex-1 overflow-y-auto bg-stone-50 p-3">
+			<div class="chat-msg chat-assistant">Hi {{user.username}}! Tell me what you're craving and I'll find it on our menu.</div>
+			<div class="chat-suggestions">
+				<button type="button">Something spicy under ₹150</button>
+				<button type="button">Light breakfast</button>
+				<button type="button">What goes with paneer?</button>
+			</div>
+		</div>
+		<form id="chat-form" class="flex gap-2 border-t border-stone-200 p-3">
+			<label for="chat-input" class="sr-only">Message</label>
+			<input id="chat-input" type="text" maxlength="500" placeholder="Ask about the menu..." autocomplete="off">
+			<button class="btn btn-primary" type="submit">Send</button>
+		</form>
+	</section>
+	{% endif %}
+
+	<script src="{% asset 'js/app.js' %}"></script>
+	{% if user.is_authenticated %}<script src="{% asset 'js/chat.js' %}"></script>{% endif %}
+	{% block scripts %}{% endblock scripts %}
 </body>
 
 </html>

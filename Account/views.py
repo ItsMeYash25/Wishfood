@@ -1,137 +1,138 @@
-from django.shortcuts import render, redirect
-from django.contrib.auth import login, logout
-from django.contrib.auth.models import auth, User
-from django.contrib import messages
-from django.contrib.auth.views import PasswordChangeForm
-from django.core.mail import send_mail
-from django.conf import settings
-import random
+"""Sign-in: Google, or a one-time code sent by email. There are no passwords; the first successful sign-in
+creates the account."""
+import logging
 
-from .models import Customer, User_otp
+from authlib.integrations.base_client.errors import OAuthError
+from django.contrib import messages
+from django.contrib.auth import login, logout
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
+from django.shortcuts import redirect, render
+from django.urls import reverse
+from django.utils.http import url_has_allowed_host_and_scheme
+from django.views.decorators.http import require_POST
+
+from Account.models import Customer
+from . import google, otp
+
+logger = logging.getLogger(__name__)
+BACKEND = 'django.contrib.auth.backends.ModelBackend'
+
+
+def _safe_next(request, url):
+    if url and url_has_allowed_host_and_scheme(url, allowed_hosts={request.get_host()}, require_https=request.is_secure()):
+        return url
+    return '/'
+
+
+def _finish(request, user):
+    next_url = _safe_next(request, request.session.pop('login_next', ''))
+    request.session.pop('otp_email', None)
+    login(request, user, backend=BACKEND)  # also rotates the session key
+    messages.success(request, f"Welcome{' back' if user.last_login else ''}, {user.first_name or user.username}!")
+    return redirect(next_url)
+
 
 def Login(request):
+    """Step 1: choose Google or enter an email address to receive a code."""
     if request.user.is_authenticated:
-        return redirect("/")
-    if request.method == "POST":
+        return redirect('/')
+    if request.GET.get('next'):
+        request.session['login_next'] = request.GET['next']
 
-        otps = request.POST.get('otp')
+    email = ''
+    if request.method == 'POST':
+        email = otp.normalize(request.POST.get('email'))
+        try:
+            validate_email(email)
+        except ValidationError:
+            messages.warning(request, 'Please enter a valid email address.')
+            return render(request, 'login.html', {'email': email, 'google': google.enabled()})
 
-        if otps:
-            user = request.POST.get('user')
-            usr = User.objects.get(username=user)
-            if int(otps) == User_otp.objects.filter(user = usr).last().otp:
-                usr.is_active = True
-                usr.save()
-                auth.login(request, usr)
-                return redirect('/')
-            else:
-                messages.warning(request, f"You Entered wrong OTP")
-                return render(request, 'login.html', {'otp':True, 'user':user})
+        wait = otp.wait_before_sending(email)
+        if wait and request.session.get('otp_email') != email:
+            messages.warning(request, f'Please wait {wait} seconds before requesting another code.')
+            return render(request, 'login.html', {'email': email, 'google': google.enabled()})
+        if not wait and not otp.issue(email):
+            messages.warning(request, "We couldn't send the email right now. Please try again in a few minutes.")
+            return render(request, 'login.html', {'email': email, 'google': google.enabled()})
+        request.session['otp_email'] = email
+        return redirect('login_verify')
+    return render(request, 'login.html', {'email': email, 'google': google.enabled()})
 
-        username = request.POST.get('username')
-        password = request.POST.get('password')
 
-        user = auth.authenticate(request, username=username, password=password)
+def LoginVerify(request):
+    """Step 2: enter the code. The same message shows whether or not the email already has an account."""
+    email = request.session.get('otp_email')
+    if not email:
+        return redirect('login')
+    if request.method == 'POST':
+        user, error, can_retry = otp.verify(email, request.POST.get('otp'))
+        if user:
+            return _finish(request, user)
+        messages.warning(request, error)
+        if not can_retry:
+            return redirect('login_verify')
+    return render(request, 'login_verify.html', {'email': email, 'resend_in': otp.wait_before_sending(email)})
 
-        if user is not None:
-            auth.login(request, user)
-            messages.success(request, "You are logged in successfully.")
-            return redirect("/")
-        elif not User.objects.filter(username = username).exists():
-            messages.warning(request, "Please enter correct credentials")
-            return redirect('/Account/login')
-        elif not User.objects.get(username=username).is_active:
-            user = User.objects.get(username = username)
-            user_otp = random.randint(100000, 999999)
-            User_otp.objects.create(user = user, otp = user_otp)
-            msg = f"hello {user.username},\nYour Otp is {user_otp}\nThanks!"
-            send_mail(
-                "Welcome to Wishfood",
-                msg,
-                settings.EMAIL_HOST_USER,
-                [user.email],
-                fail_silently = False
-            )
-            return render(request, 'login.html', {'otp':True, 'user':user})
-        else:
-            messages.warning(request, "Please enter correct credentials")
-            return redirect('/Account/login')
+
+@require_POST
+def LoginResend(request):
+    email = request.session.get('otp_email')
+    if not email:
+        return redirect('login')
+    wait = otp.wait_before_sending(email)
+    if wait:
+        messages.warning(request, f'Please wait {wait} seconds before requesting another code.')
+    elif otp.issue(email):
+        messages.success(request, f'We sent a new code to {email}.')
     else:
-        context = {}
-        return render(request, 'login.html', context)
+        messages.warning(request, "We couldn't send the email right now. Please try again in a few minutes.")
+    return redirect('login_verify')
+
+
+def GoogleLogin(request):
+    if not google.enabled():
+        messages.warning(request, 'Google sign-in is not set up yet.')
+        return redirect('login')
+    if request.GET.get('next'):
+        request.session['login_next'] = request.GET['next']
+    return google.oauth.google.authorize_redirect(request, request.build_absolute_uri(reverse('google_callback')))
+
+
+def GoogleCallback(request):
+    if not google.enabled():
+        return redirect('login')
+    try:
+        token = google.oauth.google.authorize_access_token(request)  # checks state, nonce and the ID token
+    except OAuthError as exc:
+        logger.warning('Google sign-in failed: %s', exc)
+        messages.warning(request, 'Google sign-in was cancelled or failed. Please try again.')
+        return redirect('login')
+
+    info = token.get('userinfo') or {}
+    if not info.get('sub') or not info.get('email') or not info.get('email_verified'):
+        messages.warning(request, 'Your Google account needs a verified email address to sign in.')
+        return redirect('login')
+
+    customer = Customer.objects.select_related('user').filter(google_sub=info['sub']).first()
+    if customer and customer.user:
+        user = customer.user
+    else:
+        # First Google sign-in: reuse the account with this (verified) email, or create one
+        user = otp.user_for_email(otp.normalize(info['email']), info.get('given_name', ''), info.get('family_name', ''))
+        Customer.objects.filter(user=user).update(google_sub=info['sub'])
+    if not user.is_active:
+        user.is_active = True
+        user.save(update_fields=['is_active'])
+    return _finish(request, user)
+
 
 def Signup(request):
-    if request.user.is_authenticated:
-        return redirect("/")
-    if request.method == "POST":
-        otps = request.POST.get('otp')
+    # Accounts are created on first sign-in; keep the old URL working
+    return redirect('login')
 
-        if otps:
-            user = request.POST.get('user')
-            usr = User.objects.get(username=user)
-            if int(otps) == User_otp.objects.filter(user = usr).last().otp:
-                usr.is_active = True
-                usr.save()
-                messages.success(request, f"Account Created for {usr.username}")
-                return redirect('login')
-            else:
-                messages.warning(request, f"You Entered wrong OTP")
-                return render(request, 'signup.html', {'otp':True, 'user':user})
-
-        
-        username = request.POST.get('username')
-        email = request.POST.get('email')
-        password1 = request.POST.get('password1')
-        password2 = request.POST.get('password2')
-
-        if password1 == password2:
-            if User.objects.filter(username=username).exists():
-                messages.warning(request, 'Username already exists')
-                return redirect('/Account/signup')
-            elif User.objects.filter(email=email).exists():
-                messages.warning(request, 'This email address already exists')
-                return redirect('/Account/signup')
-            else:
-                user = User.objects.create_user(username=username, email=email, password=password1)
-                user.is_active = False
-                user.save()
-                user_otp = random.randint(100000, 999999)
-                User_otp.objects.create(user = user, otp = user_otp)
-                msg = f"hello {user.username},\nYour Otp is {user_otp}\nThanks!"
-                send_mail(
-                    "Welcome to Wishfood",
-                    msg,
-                    settings.EMAIL_HOST_USER,
-                    [user.email],
-                    fail_silently = False
-                )
-                
-                Customer.objects.create(
-                    user=user,
-                    name=user.username,
-                    email=user.email,
-                )
-                return render(request, 'signup.html', {'otp':True, 'user':user})
-                #return redirect('/Account/login')
-        else:
-            messages.warning(request, 'Password does not match')
-            return redirect('/Account/signup')
-    else:
-        return render(request, 'signup.html')
 
 def Logout(request):
-    auth.logout(request)
+    logout(request)
     return redirect("/")
-
-def change_password(request):
-    if request.user.is_authenticated:
-        if request.method == "POST":
-            fm = PasswordChangeForm(user=request.user, data=request.POST)
-            if fm.is_valid():
-                fm.save()
-                return redirect('/')
-        else:
-            fm = PasswordChangeForm(user=request.user)
-        return render(request, 'change_password.html', {'form': fm})
-    else:
-        return redirect('/accounts/login')

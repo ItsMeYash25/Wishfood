@@ -1,0 +1,198 @@
+[
+  {
+    "model": "store.category",
+    "pk": 1,
+    "fields": {
+      "name": "Fast-Food"
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 2,
+    "fields": {
+      "name": "Punjabi"
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 3,
+    "fields": {
+      "name": "South-Indian"
+    }
+  },
+  {
+    "model": "store.category",
+    "pk": 4,
+    "fields": {
+      "name": "Chinese"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 1,
+    "fields": {
+      "name": "Pizza",
+      "price": "299.00",
+      "category": 1,
+      "img": "images/products/karthik-garikapati-oBbTc1VoT-0-unsplash.jpg",
+      "description": "Cheesy oven-baked pizza with tomato sauce, mozzarella and fresh vegetable toppings.",
+      "tags": "cheesy, italian, veg, sharing, party"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 2,
+    "fields": {
+      "name": "Burger",
+      "price": "149.00",
+      "category": 1,
+      "img": "images/products/Smashburger-recipe-120219.jpg",
+      "description": "Grilled veg patty burger with lettuce, tomato, onion and house sauce in a soft bun.",
+      "tags": "filling, american, veg, lunch, quick bite"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 4,
+    "fields": {
+      "name": "Sandwich",
+      "price": "119.00",
+      "category": 1,
+      "img": "images/products/suea-sivilaisith-foHj73zCV3Y-unsplash.jpg",
+      "description": "Toasted sandwich layered with vegetables, cheese and green chutney.",
+      "tags": "light, breakfast, cheesy, veg, snack"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 5,
+    "fields": {
+      "name": "Paneer",
+      "price": "229.00",
+      "category": 2,
+      "img": "images/products/paneer-butter-masala-recipe.jpg",
+      "description": "Paneer butter masala: soft cottage cheese cubes in a rich, creamy tomato and butter gravy.",
+      "tags": "creamy, rich, veg, punjabi, curry, dinner, goes with naan"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 6,
+    "fields": {
+      "name": "Naan",
+      "price": "45.00",
+      "category": 2,
+      "img": "images/products/Homemade-Naan-stack-1.jpg",
+      "description": "Soft leavened flatbread baked in a clay tandoor and brushed with butter.",
+      "tags": "bread, punjabi, veg, side, goes with curry"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 7,
+    "fields": {
+      "name": "Tandoori Roti",
+      "price": "25.00",
+      "category": 2,
+      "img": "images/products/IMG_9174-copy.jpg",
+      "description": "Whole wheat flatbread baked in a tandoor, slightly smoky and crisp.",
+      "tags": "bread, punjabi, veg, side, healthy, cheap"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 8,
+    "fields": {
+      "name": "Idli-Sambhar",
+      "price": "79.00",
+      "category": 3,
+      "img": "images/products/rice-idli_620x330_71514979375.jpg",
+      "description": "Steamed rice cakes served with lentil sambhar and coconut chutney.",
+      "tags": "light, healthy, breakfast, steamed, south indian, veg"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 9,
+    "fields": {
+      "name": "Dosa",
+      "price": "99.00",
+      "category": 3,
+      "img": "images/products/bl88uadgtcybcsbbl6kf.jpeg",
+      "description": "Thin crispy fermented rice and lentil crepe served with sambhar and chutney.",
+      "tags": "crispy, breakfast, south indian, veg"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 10,
+    "fields": {
+      "name": "Uttapam",
+      "price": "109.00",
+      "category": 3,
+      "img": "images/products/2016_2image_17_01_022248439default_11-ll.jpg",
+      "description": "Thick rice pancake topped with onion, tomato and chilli, served with chutney.",
+      "tags": "breakfast, south indian, veg, mildly spicy"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 11,
+    "fields": {
+      "name": "Veg dry Manchurian",
+      "price": "159.00",
+      "category": 4,
+      "img": "images/products/manchurian_VoaIp69.jpg",
+      "description": "Crispy vegetable balls tossed in a spicy, tangy Indo-Chinese garlic and soy sauce.",
+      "tags": "spicy, indo-chinese, veg, starter, tangy"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 12,
+    "fields": {
+      "name": "Noodles",
+      "price": "149.00",
+      "category": 4,
+      "img": "images/products/noodles_J17VPy8.jpg",
+      "description": "Hakka noodles stir-fried with vegetables, soy sauce and spring onion.",
+      "tags": "indo-chinese, veg, stir fry, lunch, dinner"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 13,
+    "fields": {
+      "name": "Manchurian Rice",
+      "price": "169.00",
+      "category": 4,
+      "img": "images/products/maxresdefault.jpg",
+      "description": "Fried rice served with vegetable manchurian in spicy gravy.",
+      "tags": "spicy, indo-chinese, rice, veg, filling, meal"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 14,
+    "fields": {
+      "name": "VadaPav",
+      "price": "35.00",
+      "category": 1,
+      "img": "images/products/vadapav.jpg",
+      "description": "Mumbai street-food favourite: spiced potato fritter in a pav bun with garlic chutney.",
+      "tags": "spicy, street food, snack, cheap, mumbai, veg"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 15,
+    "fields": {
+      "name": "Momos",
+      "price": "99.00",
+      "category": 1,
+      "img": "images/products/momos.jpg",
+      "description": "Steamed dumplings stuffed with vegetables, served with fiery red chutney.",
+      "tags": "steamed, snack, tibetan, veg, spicy chutney"
+    }
+  }
+]

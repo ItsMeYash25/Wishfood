@@ -1,55 +1,38 @@
 from django.shortcuts import render, redirect
-from django.http import HttpResponse
-from django.contrib.auth.models import auth, User
-from django.contrib.auth.decorators import login_required
-from .models.tablereserve import TableReserve
+from django.utils import timezone
+from ai import recommend
+from store.models.product import Product
+from .forms import TableReserveForm
 from .models.contactus import Contact
 from datetime import datetime
+from django.conf import settings
 from django.contrib import messages
-from store.models.orders import *
-from store.models.product import Product
 
 def index(request):
-    #cart item
-    if request.user.is_authenticated:
-        customer = request.user.customer
-        order, created = Orders.objects.get_or_create(customer = customer, complete=False)
-        items = order.orderitem_set.all()
-        cartItem = order.get_cart_items
-    else:
-        items = []
-        order = {'get_cart_total':0, 'get_cart_items': 0}
-        cartItem = order['get_cart_items']
+    # cart badge count comes from the store.context_processors.cart context processor
     data = {}
-    data['cartItem'] = cartItem
 
-    name = auth.get_user(request)
     if request.method == "POST":
-        if request.user.is_authenticated:
-            date = request.POST.get('date')
-            time = request.POST.get('time')
-            member = request.POST.get('member')
-            trs = TableReserve(username=name, date=date, time=time, member=member)
-            trs.save()
-            messages.success(request, "Your Table reserved successfully.")
-        else:
+        if not request.user.is_authenticated:
             messages.warning(request, "You need to login first!!")
-            return redirect('Account/login')
+            return redirect('login')
+        form = TableReserveForm(request.POST)
+        if form.is_valid():
+            reservation = form.save(commit=False)
+            reservation.user = request.user
+            reservation.save()
+            messages.success(request, f"Your table for {reservation.member} is reserved on "
+                                      f"{reservation.date:%d %b %Y} at {reservation.time:%H:%M}.")
+            return redirect('index')
+    data['today'] = timezone.localdate().isoformat()
+    data['form'] = form if request.method == "POST" else TableReserveForm()
+    featured = recommend.popular(5)  # the first is the hero card; the rest fill "Popular right now"
+    data['featured'] = featured or list(Product.objects.select_related('category').filter(is_available=True)[:5])
     return render(request, 'index.html', data)
 
 def contact(request):
-    #cart item
-    if request.user.is_authenticated:
-        customer = request.user.customer
-        order, created = Orders.objects.get_or_create(customer = customer, complete=False)
-        items = order.orderitem_set.all()
-        cartItem = order.get_cart_items
-    else:
-        items = []
-        order = {'get_cart_total':0, 'get_cart_items': 0}
-        cartItem = order['get_cart_items']
+    # cart badge count comes from the store.context_processors.cart context processor
     data = {}
-    data['cartItem'] = cartItem
 
     if request.method == 'POST':
         name = request.POST.get('Name')
@@ -57,8 +40,19 @@ def contact(request):
         msg = request.POST.get('message')
         cntus = Contact(name=name, email=email, desc=msg, date=datetime.today())
         cntus.save()
-        messages.success(request, "Your message has been sent!!")
+        messages.success(request, "Thanks! Your message has been sent.")
+        return redirect('contact')  # avoid re-sending the form on refresh
     return render(request, 'contactus.html', data)
 
 # def error_404_view(request, exception):
 #     return render(request,'404.html')
+
+
+# Policy pages. Bump LEGAL_UPDATED whenever their wording changes.
+LEGAL_UPDATED = datetime(2026, 12, 14).date()
+LEGAL_PAGES = [('privacy', 'Privacy'), ('terms', 'Terms'), ('refunds', 'Cancellation & refunds'), ('delivery', 'Delivery')]
+
+
+def legal(request, page):
+    return render(request, f'legal/{page}.html', {'updated': LEGAL_UPDATED, 'legal_pages': LEGAL_PAGES,
+                                                  'support_email': settings.SUPPORT_EMAIL})

@@ -1,0 +1,40 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec  (free plan; see DEPLOY.md)
+services:
+  - type: web
+    name: wishfood
+    runtime: python
+    plan: free
+    buildCommand: ./build.sh
+    # One worker keeps memory under the free plan's 512 MB; threads serve requests and the chat stream
+    startCommand: gunicorn wishfood.wsgi --workers 1 --threads 4 --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DEMO_MODE              # "Portfolio demo" banner: orders aren't real, Razorpay test mode
+        value: "True"
+      - key: DATABASE_URL          # Neon connection string
+        sync: false
+      - key: BREVO_API_KEY         # Render's free plan blocks SMTP; email goes through Brevo's API
+        sync: false
+      - key: DEFAULT_FROM_EMAIL    # a sender address verified in Brevo
+        sync: false
+      - key: SUPPORT_EMAIL
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: DJANGO_SUPERUSER_USERNAME
+        sync: false
+      - key: DJANGO_SUPERUSER_EMAIL
+        sync: false

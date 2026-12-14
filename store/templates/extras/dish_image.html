@@ -1,0 +1,9 @@
+{# Product photo, or a category tile when there is none. `cls` sets the size. #}
+{% if product.imgURL %}
+<img src="{{ product.imgURL }}" alt="{{ product.name }}" loading="lazy" class="{{ cls }} bg-stone-100 object-cover"
+	{% if product.shows_stock_photo %}title="{{ product.photo_credit_text }}"{% endif %}>
+{% else %}
+<div class="{{ cls }} grid place-items-center bg-gradient-to-br from-orange-50 to-amber-100" role="img" aria-label="{{ product.name }}">
+	<span class="{{ emoji_cls|default:'text-4xl' }}" aria-hidden="true">{{ product.placeholder_emoji }}</span>
+</div>
+{% endif %}

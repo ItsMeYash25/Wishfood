@@ -1,0 +1,10 @@
+{% load staff_tags %}
+{% if page.paginator.num_pages > 1 %}
+<nav class="mt-4 flex items-center justify-between gap-3 text-sm" aria-label="Pagination">
+	<span class="text-stone-500">{{ page.start_index }}–{{ page.end_index }} of {{ page.paginator.count }}</span>
+	<div class="flex gap-2">
+		{% if page.has_previous %}<a class="btn btn-secondary btn-sm" href="{% query_with page=page.previous_page_number %}">Previous</a>{% endif %}
+		{% if page.has_next %}<a class="btn btn-secondary btn-sm" href="{% query_with page=page.next_page_number %}">Next</a>{% endif %}
+	</div>
+</nav>
+{% endif %}

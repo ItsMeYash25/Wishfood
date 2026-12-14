@@ -1,0 +1,59 @@
+{% extends 'staff/base.html' %}
+{% load staff_tags %}
+{% block title %}Order #{{ order.id }}{% endblock %}
+
+{% block content %}
+<a href="{% url 'staff:orders' %}" class="text-sm">&larr; All orders</a>
+<div class="mt-2 flex flex-wrap items-center gap-3">
+	<h1 class="text-2xl">Order #{{ order.id }}</h1>
+	{% include 'staff/_status.html' %}
+</div>
+<p class="mt-1 text-sm text-stone-500">Placed {{ order.paid_at|date:"l, j F Y, H:i"|default:"—" }}</p>
+
+<div class="mt-6 grid gap-4 lg:grid-cols-[1fr_320px] lg:items-start">
+	<section class="card">
+		<h2 class="text-base">Items</h2>
+		<ul class="mt-3 divide-y divide-stone-100 text-sm">
+			{% for line in lines %}
+			<li class="flex justify-between gap-3 py-2.5">
+				<span>{{ line.product.name|default:"(removed item)" }} <span class="text-stone-400">&times;{{ line.quantity }}</span></span>
+				<span class="tabular-nums">₹{{ line.get_total|inr }}</span>
+			</li>
+			{% endfor %}
+		</ul>
+		<div class="mt-2 flex justify-between border-t border-stone-200 pt-3 font-semibold">
+			<span>Paid</span><span class="tabular-nums">₹{{ order.amount_paid|inr }}</span>
+		</div>
+		{% if order.status == 'needs_review' %}
+		<p class="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-800">The cart changed after payment started: the customer paid ₹{{ order.amount_paid|inr }} but the items above total ₹{{ order.get_cart_total|inr }}. Refund the difference in Razorpay or contact the customer.</p>
+		{% endif %}
+	</section>
+
+	<div class="space-y-4">
+		<section class="card">
+			<h2 class="text-base">Status</h2>
+			<form method="post" action="{% url 'staff:order_status' order.id %}" class="mt-3 space-y-3">
+				{% csrf_token %}
+				<input type="hidden" name="next" value="{{ request.get_full_path }}">
+				<label for="status" class="sr-only">Status</label>
+				<select id="status" name="status">
+					{% for value, label in statuses %}<option value="{{ value }}" {% if value == order.status %}selected{% endif %}>{{ label }}</option>{% endfor %}
+				</select>
+				<button class="btn btn-primary w-full" type="submit">Update status</button>
+			</form>
+		</section>
+		<section class="card text-sm">
+			<h2 class="text-base">Delivery</h2>
+			<p class="mt-2 font-medium">{{ order.delivery_name|default:"—" }}</p>
+			<p class="text-stone-600">{% if order.phone %}<a href="tel:+91{{ order.phone }}">+91 {{ order.phone }}</a>{% endif %}</p>
+			<p class="mt-1 text-stone-600">{{ order.address }}{% if order.city %}, {{ order.city }} {{ order.pincode }}{% endif %}</p>
+			<h2 class="mt-4 text-base">Payment</h2>
+			<dl class="mt-2 space-y-1 text-stone-600">
+				<div class="flex justify-between gap-3"><dt>Payment id</dt><dd class="truncate font-mono text-xs leading-5">{{ order.razorpay_payment_id|default:"—" }}</dd></div>
+				<div class="flex justify-between gap-3"><dt>Razorpay order</dt><dd class="truncate font-mono text-xs leading-5">{{ order.razorpay_order_id|default:"—" }}</dd></div>
+				<div class="flex justify-between gap-3"><dt>Customer account</dt><dd>{{ order.customer.user.username|default:"—" }}</dd></div>
+			</dl>
+		</section>
+	</div>
+</div>
+{% endblock %}

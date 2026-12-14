@@ -1,0 +1,7 @@
+<span class="inline-block rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap
+	{% if order.status == 'delivered' %}bg-green-50 text-green-700
+	{% elif order.status == 'cancelled' %}bg-stone-100 text-stone-600
+	{% elif order.status == 'needs_review' %}bg-red-50 text-red-700
+	{% elif order.status == 'out_for_delivery' %}bg-sky-50 text-sky-700
+	{% elif order.status == 'preparing' %}bg-amber-50 text-amber-800
+	{% else %}bg-orange-50 text-orange-700{% endif %}">{{ order.get_status_display }}</span>

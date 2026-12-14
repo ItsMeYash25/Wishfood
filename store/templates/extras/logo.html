@@ -1,0 +1,10 @@
+{% load static %}{# Logo mark (a wish rising from a bowl) + name, laid out like the mansi-portfolio header. `subtitle` adds the divider and two-line tagline; #}
+{# `small` is the footer size; `suffix` labels the staff portal. #}
+<a href="{% url 'index' %}" class="flex items-center gap-2.5 rounded-full py-1 text-zinc-900 hover:text-zinc-900 hover:no-underline">
+	<img src="{% static 'images/wishfood-mark.svg' %}" alt="" width="36" height="36" class="{% if small %}size-8{% else %}size-9{% endif %} shrink-0">
+	<span class="{% if small %}text-sm{% else %}text-[15px]{% endif %} font-semibold">Wishfood{% if suffix %} <span class="font-medium text-zinc-500">{{ suffix }}</span>{% endif %}</span>
+	{% if subtitle %}
+	<span aria-hidden="true" class="hidden h-6 w-px bg-zinc-200 sm:block"></span>
+	<span class="hidden text-[11px] leading-3.25 text-zinc-500 sm:block">Pure veg<br>kitchen</span>
+	{% endif %}
+</a>

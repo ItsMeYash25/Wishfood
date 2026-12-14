@@ -1,0 +1,26 @@
+{% extends 'extras/base.html' %}
+{# Shared layout for the policy pages: title, last-updated date, a strip of links between them, then the text. #}
+{% block content %}
+<article class="mx-auto max-w-3xl">
+	<p class="text-xs font-semibold tracking-wider text-brand-700 uppercase">Legal</p>
+	<h1 class="page-title mt-2">{% block legal_title %}{% endblock %}</h1>
+	<p class="mt-2 text-sm text-zinc-500">Last updated {{ updated|date:"j F Y" }}</p>
+
+	<nav aria-label="Policies" class="mt-6 flex flex-wrap gap-2 text-sm">
+		{% for url_name, label in legal_pages %}
+		{% url url_name as page_url %}
+		<a href="{{ page_url }}" class="rounded-full border px-3.5 py-1.5 hover:no-underline {% if request.path == page_url %}border-brand-200 bg-brand-50 font-medium text-brand-700{% else %}border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:text-zinc-900{% endif %}"
+			{% if request.path == page_url %}aria-current="page"{% endif %}>{{ label }}</a>
+		{% endfor %}
+	</nav>
+
+	<div class="prose prose-zinc mt-8 max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-h2:text-xl prose-h3:text-base prose-a:text-brand-700">
+		{% block legal_body %}{% endblock %}
+	</div>
+
+	<div class="mt-12 rounded-2xl border border-zinc-200 bg-zinc-50 p-5 text-sm text-zinc-600">
+		Questions about this page? Email <a href="mailto:{{ support_email }}" class="text-link">{{ support_email }}</a> or use our
+		<a href="{% url 'contact' %}" class="text-link">contact form</a>.
+	</div>
+</article>
+{% endblock %}

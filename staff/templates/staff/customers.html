@@ -1,0 +1,43 @@
+{% extends 'staff/base.html' %}
+{% load staff_tags %}
+{% block title %}Customers{% endblock %}
+
+{% block content %}
+<div class="flex flex-wrap items-baseline justify-between gap-2">
+	<h1 class="text-2xl">Customers</h1>
+	<p class="text-sm text-stone-500">{{ page.paginator.count }} customer{{ page.paginator.count|pluralize }}, highest spend first</p>
+</div>
+
+<form method="get" class="mt-5 flex gap-2 sm:max-w-md">
+	<label for="q" class="sr-only">Search customers</label>
+	<input id="q" type="search" name="q" value="{{ q }}" placeholder="Name, email or username">
+	<button class="btn btn-secondary h-auto" type="submit">Search</button>
+</form>
+
+<div class="card mt-4 overflow-hidden p-0 sm:p-0">
+	<div class="relative overflow-x-auto">
+		<table class="w-full min-w-[620px] text-left text-sm">
+			<thead class="border-b border-stone-200 bg-stone-50 text-xs text-stone-500">
+				<tr><th class="px-4 py-2 font-medium">Customer</th><th class="px-3 py-2 text-right font-medium">Orders</th><th class="px-3 py-2 text-right font-medium">Spent</th><th class="px-3 py-2 font-medium">Last order</th><th class="px-4 py-2 font-medium">Joined</th></tr>
+			</thead>
+			<tbody class="divide-y divide-stone-100">
+				{% for c in page %}
+				<tr class="hover:bg-stone-50">
+					<td class="px-4 py-2.5">
+						<a href="{% url 'staff:orders' %}?q={{ c.name|urlencode }}" class="font-medium">{{ c.name|default:c.user.username }}</a>
+						<p class="text-xs text-stone-500">{{ c.email }}</p>
+					</td>
+					<td class="px-3 py-2.5 text-right tabular-nums">{{ c.order_count }}</td>
+					<td class="px-3 py-2.5 text-right tabular-nums">₹{{ c.spent|inr }}</td>
+					<td class="px-3 py-2.5 text-stone-600">{% if c.last_order %}{{ c.last_order|timesince }} ago{% else %}—{% endif %}</td>
+					<td class="px-4 py-2.5 text-stone-500">{{ c.user.date_joined|date:"M Y"|default:"—" }}</td>
+				</tr>
+				{% empty %}
+				<tr><td colspan="5" class="px-4 py-8 text-center text-stone-500">No customers match.</td></tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	</div>
+</div>
+{% include 'staff/_pagination.html' %}
+{% endblock %}

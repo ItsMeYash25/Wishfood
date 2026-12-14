@@ -1,0 +1,97 @@
+{% extends 'legal/base.html' %}
+{% block title %}Privacy Policy · Wishfood{% endblock %}
+{% block legal_title %}Privacy Policy{% endblock %}
+
+{% block legal_body %}
+<p>This policy explains what personal data Wishfood ("we", "us") collects when you use this website, why we collect it,
+who we share it with and the choices you have. We collect only what we need to take, deliver and support your orders.</p>
+
+<h2>What we collect</h2>
+<h3>When you sign in</h3>
+<ul>
+	<li><strong>Email address.</strong> We sign you in with a one-time code sent to your email. We store the code for at
+		most a day; it stops working after 10 minutes or once used. We never ask for or store a password.</li>
+	<li><strong>Google account details</strong>, only if you choose "Continue with Google": your name, email address and
+		Google's account identifier, which lets us recognise you next time.</li>
+</ul>
+<h3>When you order</h3>
+<ul>
+	<li>The dishes you order, the amounts and the order status.</li>
+	<li>Delivery details: name, mobile number, address, city and PIN code. We remember your last address so checkout is
+		faster next time.</li>
+	<li>Payment references from Razorpay (payment and order identifiers and the amount paid). Your card, UPI and bank
+		details are entered on Razorpay's secure checkout and are never sent to or stored by us.</li>
+</ul>
+<h3>Other things you share with us</h3>
+<ul>
+	<li><strong>Table reservations:</strong> date, time and party size, linked to your account.</li>
+	<li><strong>Contact form:</strong> the name, email address and message you send.</li>
+	<li><strong>Menu search and the AI menu assistant:</strong> your questions are processed on our own servers to find
+		dishes and write an answer. We don't store your conversations or use them to train any model. Please don't
+		include personal or sensitive details in them.</li>
+</ul>
+<h3>Collected automatically</h3>
+<ul>
+	<li>Essential cookies that keep you signed in, remember your cart and protect forms against forgery. We don't use
+		advertising or analytics cookies.</li>
+	<li>Standard server logs (such as IP address, browser type and the pages requested), used to keep the site secure
+		and working.</li>
+</ul>
+
+<h2>How we use your data</h2>
+<ul>
+	<li>To create your account and sign you in.</li>
+	<li>To prepare, deliver and track your orders, and to send receipts.</li>
+	<li>To take payments and handle refunds.</li>
+	<li>To manage table reservations and reply to your messages.</li>
+	<li>To recommend dishes, based on the menu and what customers order together.</li>
+	<li>To prevent fraud and misuse, and to meet legal obligations such as tax and accounting records.</li>
+</ul>
+<p>We only send emails related to your account and orders (sign-in codes and receipts). We don't send marketing
+emails, and we don't sell your personal data.</p>
+
+<h2>Who we share it with</h2>
+<ul>
+	<li><strong>Razorpay</strong>, to process payments and refunds.</li>
+	<li><strong>Google</strong>, if you choose to sign in with Google.</li>
+	<li>Our <strong>email provider</strong>, to deliver sign-in codes and receipts.</li>
+	<li>Our <strong>delivery staff</strong>, who receive your name, mobile number and address for your order.</li>
+	<li>Our <strong>hosting and database providers</strong>, who store data on our behalf.</li>
+	<li>Authorities, when the law requires it.</li>
+</ul>
+<p>Some content on our pages is loaded from other services: fonts from Google Fonts and some dish photos from Unsplash
+and Wikimedia Commons. Those services receive your IP address and browser details when your browser loads them.</p>
+
+<h2>How long we keep it</h2>
+<ul>
+	<li>Account details: for as long as you have an account.</li>
+	<li>Orders and payment records: for as long as tax and accounting laws require, even after an account is deleted.</li>
+	<li>Sign-in codes: at most one day.</li>
+	<li>Contact messages and reservations: as long as needed to deal with them, and no longer than our order records.</li>
+</ul>
+
+<h2>Your rights</h2>
+<p>Under India's Digital Personal Data Protection Act, 2023, you can ask us to:</p>
+<ul>
+	<li>tell you what personal data we hold about you and how we use it;</li>
+	<li>correct or update it;</li>
+	<li>delete it (except records we must keep by law) and close your account;</li>
+	<li>withdraw consent you've given; and</li>
+	<li>address a complaint about how we handle your data.</li>
+</ul>
+<p>Email us at <a href="mailto:{{ support_email }}">{{ support_email }}</a> from the address linked to your account. We'll
+reply as soon as we can and within the time the law allows. If you're not satisfied with our answer, you may contact the
+Data Protection Board of India.</p>
+
+<h2>Security</h2>
+<p>The site uses encrypted connections (HTTPS). Sign-in uses one-time codes or Google instead of passwords, sign-in
+codes are limited to a few attempts, and payments are handled by Razorpay. Only staff who need your data to fulfil
+orders can see it.</p>
+
+<h2>Children</h2>
+<p>Wishfood is meant for adults. If you're under 18, please use it with a parent or guardian.</p>
+
+<h2>Changes to this policy</h2>
+<p>If we change this policy, we'll update the date at the top of this page. For significant changes we'll also let you
+know on the website.</p>
+{% endblock %}

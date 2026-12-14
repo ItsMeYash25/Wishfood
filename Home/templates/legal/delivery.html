@@ -1,0 +1,33 @@
+{% extends 'legal/base.html' %}
+{% block title %}Delivery Policy · Wishfood{% endblock %}
+{% block legal_title %}Delivery Policy{% endblock %}
+
+{% block legal_body %}
+<p>We deliver freshly cooked food from our kitchen to your door. This page explains where, when and how.</p>
+
+<h2>Where and when we deliver</h2>
+<ul>
+	<li>We deliver within our local delivery area. Enter your address and PIN code at checkout; if we can't reach it,
+		we'll contact you and refund your order in full.</li>
+	<li>We take orders and deliver daily from 09:00 to 22:00.</li>
+	<li>We only deliver food, and we only deliver within India.</li>
+</ul>
+
+<h2>Delivery time</h2>
+<p>Most orders arrive within 30 to 60 minutes of payment. Busy periods, weather and distance can add time. You can follow
+your order under My orders as it moves from Paid to Preparing, Out for delivery and Delivered.</p>
+
+<h2>Delivery charges</h2>
+<p>Delivery is currently free. If that changes, any delivery charge will be shown clearly before you pay.</p>
+
+<h2>Receiving your order</h2>
+<ul>
+	<li>Please make sure your address and mobile number are correct and that someone is available to receive the order.</li>
+	<li>If our rider can't reach you, they'll try to call you. Because food can't be stored and re-delivered safely, we may
+		not be able to refund orders that can't be delivered because of an incorrect address or no one being available.</li>
+</ul>
+
+<h2>Problems with delivery</h2>
+<p>If your order is very late, arrives damaged or has something missing, please <a href="{% url 'contact' %}">contact us</a>
+within 24 hours. See our <a href="{% url 'refunds' %}">Cancellation &amp; Refund Policy</a> for how we put things right.</p>
+{% endblock %}

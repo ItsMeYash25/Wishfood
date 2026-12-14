@@ -1,55 +1,54 @@
 {% extends 'extras/base.html' %}
-{% block title %}Wishfood:cart{% endblock title %}
 {% load static %}
+{% block title %}Cart · Wishfood{% endblock title %}
+
 {% block content %}
-	<div class="row">
-		<div class="col-lg-12">
-			<div class="box-element">
-
-				<a  class="btn btn-outline-dark" href="{% url 'store' %}">&#x2190; Continue Shopping</a>
-
-				<br>
-				<br>
-				<table class="table">
-					<tr>
-						<th><h5>Items: <strong>{{order.get_cart_items}}</strong></h5></th>
-						<th><h5>Total: <strong>${{order.get_cart_total}}</strong></h5></th>
-						<th>
-							<a  style="float:right; margin:5px;" class="btn btn-success" href="{% url 'checkout' %}">Checkout</a>
-						</th>
-					</tr>
-				</table>
-
-			</div>
-
-			<br>
-			<div class="box-element">
-				<div class="cart-row">
-					<div style="flex:2"></div>
-					<div style="flex:2"><strong>Item</strong></div>
-					<div style="flex:1"><strong>Price</strong></div>
-					<div style="flex:1"><strong>Quantity</strong></div>
-					<div style="flex:1"><strong>Total</strong></div>
-				</div>
-				
-				{% for items in item %}
-				<div class="cart-row">
-					<div style="flex:2"><img class="row-image" src="{{items.product.imgURL}}"></div>
-					<div style="flex:2"><p>{{items.product.name}}</p></div>
-					<div style="flex:1"><p>${{items.product.price|floatformat:2}}</p></div>
-					<div style="flex:1">
-						<p class="quantity">{{items.quantity}}</p>
-						<div class="quantity">
-							<img data-product={{items.product.id}} data-action="add" class="chg-quantity update-cart" src="{% static  'images/arrow-up.png' %}">
-					
-							<img data-product={{items.product.id}} data-action="remove" class="chg-quantity update-cart" src="{% static  'images/arrow-down.png' %}">
-						</div>
-					</div>
-					<div style="flex:1"><p>${{items.get_total}}</p></div>
-				</div>
-				{% endfor %}
-
-			</div>
-		</div>
+	<div class="flex items-center justify-between gap-3">
+		<h1 class="page-title">Cart</h1>
+		<a class="text-sm" href="{% url 'store' %}">Continue shopping</a>
 	</div>
+
+	{% if item %}
+	<div class="mt-6 grid gap-6 lg:grid-cols-[1fr_320px] lg:items-start" data-cart-page>
+		<section class="card divide-y divide-stone-200 py-2 sm:py-2">
+			{% for items in item %}
+			<div class="cart-line flex items-center gap-3 py-4" data-product-id="{{items.product.id}}">
+				{% include 'extras/dish_image.html' with product=items.product cls='size-14 shrink-0 rounded-lg sm:size-16' emoji_cls='text-2xl' %}
+				<div class="min-w-0 flex-1">
+					<h3 class="truncate font-medium">{{items.product.name}}</h3>
+					<p class="text-sm text-stone-500">₹{{items.product.price|floatformat:0}}</p>
+				</div>
+				{% include 'extras/qty_control.html' with product=items.product qty=items.quantity %}
+				<div class="hidden w-20 text-right font-medium sm:block" data-line-total="{{items.product.id}}">₹{{items.get_total|floatformat:2}}</div>
+			</div>
+			{% endfor %}
+		</section>
+
+		<aside class="card lg:sticky lg:top-24">
+			<h2 class="text-lg">Summary</h2>
+			<dl class="mt-4 space-y-2 text-sm">
+				<div class="flex justify-between"><dt class="text-stone-500">Items</dt><dd data-cart-count>{{order.get_cart_items}}</dd></div>
+				<div class="flex justify-between"><dt class="text-stone-500">Delivery</dt><dd>Free</dd></div>
+				<div class="flex justify-between border-t border-stone-200 pt-3 text-base font-semibold"><dt>Total</dt><dd data-cart-total>₹{{order.get_cart_total|floatformat:2}}</dd></div>
+			</dl>
+			<a class="btn btn-primary mt-5 w-full" href="{% url 'checkout' %}">Checkout</a>
+		</aside>
+	</div>
+	{% else %}
+	<div class="card mt-6 text-center">
+		<p class="font-medium">Your cart is empty.</p>
+		<a class="btn btn-primary mt-4" href="{% url 'store' %}">Browse the menu</a>
+	</div>
+	{% endif %}
+
+	{% if recommended %}
+	<section class="mt-12">
+		<h2 class="mb-4 text-xl">{% if item %}You may also like{% else %}Popular right now{% endif %}</h2>
+		<div class="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+			{% for product in recommended %}
+				{% include 'extras/product_card.html' %}
+			{% endfor %}
+		</div>
+	</section>
+	{% endif %}
 {% endblock content %}

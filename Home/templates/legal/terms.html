@@ -1,0 +1,70 @@
+{% extends 'legal/base.html' %}
+{% block title %}Terms of Service · Wishfood{% endblock %}
+{% block legal_title %}Terms of Service{% endblock %}
+
+{% block legal_body %}
+<p>These terms apply when you use the Wishfood website to browse the menu, order food, reserve a table or contact us.
+By using the site you agree to them. Please also read our <a href="{% url 'privacy' %}">Privacy Policy</a>,
+<a href="{% url 'refunds' %}">Cancellation &amp; Refund Policy</a> and <a href="{% url 'delivery' %}">Delivery Policy</a>.</p>
+
+<h2>Your account</h2>
+<ul>
+	<li>You sign in with Google or with a one-time code sent to your email. Your account is created the first time you sign in.</li>
+	<li>You're responsible for keeping access to your email and Google account secure, and for orders placed from your account.</li>
+	<li>Wishfood is meant for adults. If you're under 18, please use it with a parent or guardian.</li>
+	<li>Please give accurate details, especially your delivery address and mobile number.</li>
+</ul>
+
+<h2>Orders and prices</h2>
+<ul>
+	<li>Prices are shown in Indian Rupees (₹) and include applicable taxes unless stated otherwise. The total you pay is
+		shown before you pay.</li>
+	<li>Your order is confirmed once your payment succeeds. You'll see it under My orders and receive an email receipt.</li>
+	<li>If a dish becomes unavailable or we can't fulfil your order, we'll cancel it and refund you in full, as described
+		in our <a href="{% url 'refunds' %}">Cancellation &amp; Refund Policy</a>.</li>
+	<li>We may correct obvious pricing or menu errors. If an error affects an order you've already paid for, we'll contact
+		you and you can choose to cancel for a full refund.</li>
+</ul>
+
+<h2>Payments</h2>
+<p>Payments are processed securely by Razorpay. You can pay with UPI, cards, net banking or wallets. We never see or
+store your full card, UPI or bank details. Razorpay's own terms also apply to your payment.</p>
+
+<h2>Food, allergens and dietary needs</h2>
+<ul>
+	<li>Wishfood is a 100% vegetarian kitchen. We don't cook meat, fish or eggs.</li>
+	<li>Our dishes may contain or come into contact with dairy, nuts, gluten, soy, sesame and other allergens. If you have
+		an allergy or dietary requirement, please <a href="{% url 'contact' %}">contact us</a> before ordering.</li>
+	<li>Dish photos are for illustration. Some are stock photos from other photographers (see
+		<a href="{% url 'photo_credits' %}">Photo credits</a>), and the dish you receive may look different.</li>
+</ul>
+
+<h2>Menu search and the AI menu assistant</h2>
+<p>Our search and AI menu assistant suggest dishes automatically and can make mistakes. Always check the dish, price and
+allergen information on the menu and at checkout; those take priority over anything the assistant says.</p>
+
+<h2>Table reservations</h2>
+<p>Reservations are for the date, time and party size you choose. If you're running late or need to cancel, please let
+us know as early as you can so we can offer the table to someone else.</p>
+
+<h2>Using the website</h2>
+<p>Please don't misuse the website: no attempts to break or overload it, to access other people's accounts or data, to
+place fraudulent orders, or to send abusive messages. We may suspend accounts that do.</p>
+
+<h2>Our content</h2>
+<p>The Wishfood name, logo, menu text and website design belong to us. Photos credited to other photographers are used
+under their licenses, listed on the <a href="{% url 'photo_credits' %}">Photo credits</a> page.</p>
+
+<h2>Liability</h2>
+<p>We take care to prepare and deliver your food safely and on time, and to keep the website available. To the extent
+the law allows, our liability for any order is limited to the amount you paid for it. Nothing in these terms limits
+your rights as a consumer under Indian law.</p>
+
+<h2>Governing law</h2>
+<p>These terms are governed by the laws of India. Any dispute will be handled by the courts with jurisdiction over our
+registered place of business, without affecting your rights as a consumer to approach consumer forums.</p>
+
+<h2>Changes to these terms</h2>
+<p>We may update these terms from time to time. The date at the top shows when they last changed. Orders are governed by
+the terms in force when they were placed.</p>
+{% endblock %}

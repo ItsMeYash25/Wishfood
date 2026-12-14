@@ -1,0 +1,144 @@
+/* Tailwind source. Build with:  tailwindcss -i frontend/tailwind.css -o static/css/app.css --minify
+   (add --watch while editing templates). The built static/css/app.css is committed. */
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@source "../Account/templates";
+@source "../Home/templates";
+@source "../store/templates";
+@source "../staff/templates";
+@source "../static/js";
+
+/* Theme: the mansi-portfolio design system (Poppins, white and zinc, rounded shapes) with Wishfood
+   orange as the brand colour. As in the portfolio, buttons, links and the active nav state use brand-700,
+   which passes 4.5:1 contrast with white. The stone-* utilities used across the templates map to zinc. */
+@theme {
+	--color-brand-50: var(--color-orange-50);
+	--color-brand-100: var(--color-orange-100);
+	--color-brand-200: var(--color-orange-200);
+	--color-brand-300: var(--color-orange-300);
+	--color-brand-400: var(--color-orange-400);
+	--color-brand-500: var(--color-orange-500);
+	--color-brand-600: var(--color-orange-600);
+	--color-brand-700: var(--color-orange-700);
+	--color-brand-800: var(--color-orange-800);
+	--color-brand-900: var(--color-orange-900);
+	--color-brand-950: var(--color-orange-950);
+
+	--color-stone-50: var(--color-zinc-50);
+	--color-stone-100: var(--color-zinc-100);
+	--color-stone-200: var(--color-zinc-200);
+	--color-stone-300: var(--color-zinc-300);
+	--color-stone-400: var(--color-zinc-400);
+	--color-stone-500: var(--color-zinc-500);
+	--color-stone-600: var(--color-zinc-600);
+	--color-stone-700: var(--color-zinc-700);
+	--color-stone-800: var(--color-zinc-800);
+	--color-stone-900: var(--color-zinc-900);
+
+	--font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+	/* Keeps anchor jumps clear of the floating sticky header (12px gap + 58px bar) */
+	html { scroll-padding-top: 6rem; }
+	@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+	body { @apply bg-white text-zinc-900 antialiased; }
+	h1, h2, h3 { @apply font-semibold tracking-tight text-zinc-900; }
+	a { @apply text-brand-700 transition-colors hover:text-brand-800; }
+	label { @apply mb-1.5 block text-sm font-medium text-zinc-700; }
+	input:not([type=hidden]):not([type=checkbox]):not([type=radio]), select, textarea {
+		@apply block w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-zinc-900 shadow-xs placeholder:text-zinc-400
+			focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none;
+	}
+	:focus-visible { @apply outline-2 outline-offset-2 outline-brand-700; }
+}
+
+@layer components {
+	/* Buttons and cards: same specs as the portfolio (src/lib/ui.ts) */
+	.btn {
+		@apply inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold whitespace-nowrap
+			transition-colors hover:no-underline disabled:cursor-not-allowed disabled:opacity-50;
+	}
+	.btn-primary { @apply bg-brand-700 text-white shadow-xs hover:bg-brand-800 hover:text-white; }
+	.btn-secondary { @apply border border-zinc-300 bg-white text-zinc-900 shadow-xs hover:bg-zinc-50 hover:text-zinc-900; }
+	.btn-ghost { @apply text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900; }
+	.btn-sm { @apply h-8 px-3; }
+	.card { @apply rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6; }
+	.text-link { @apply font-medium text-brand-700 transition-colors hover:text-brand-800; }
+	.page-title { @apply text-2xl font-semibold tracking-tight text-zinc-900 sm:text-3xl; }
+	.section-title { @apply text-xl font-semibold tracking-tight text-zinc-900; }
+
+	.field-error { @apply mt-1 text-sm text-red-600; }
+	.errorlist { @apply mt-1 list-none p-0 text-sm text-red-600; }
+	.helptext { @apply mt-1 block text-xs text-zinc-500; }
+	/* Django's {{ form.as_p }} output */
+	.django-form p { @apply mb-4; }
+	.django-form ul:not(.errorlist) { @apply mt-1 list-disc pl-5 text-xs text-zinc-500; }
+
+	/* --- Header (same behaviour as the portfolio's Header.tsx; driven by static/js/app.js) --- */
+	/* Floating bar: a stronger border and shadow once the page scrolls or a panel is open */
+	.header-shell { @apply relative rounded-[28px] border border-zinc-200/80 bg-white/90 shadow-[0_1px_3px_rgba(24,24,27,0.04)] backdrop-blur-lg transition-shadow duration-300; }
+	.site-header[data-raised] .header-shell { @apply border-zinc-200 shadow-[0_8px_30px_rgba(24,24,27,0.08)]; }
+	/* Search takes over the bar in place */
+	.site-header[data-search-open] .header-row { @apply pointer-events-none opacity-0; }
+	.header-search { @apply pointer-events-none absolute inset-x-0 top-0 flex h-14 items-center gap-2 px-3 opacity-0 transition-opacity duration-200; }
+	.site-header[data-search-open] .header-search { @apply pointer-events-auto opacity-100; }
+	/* Tinted glass pill that rests on the current link and glides to the hovered one */
+	.nav-pill {
+		@apply absolute inset-y-1 left-0 w-0 rounded-full bg-brand-50/90 opacity-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_1px_2px_rgba(194,65,12,0.10)] ring-1 ring-brand-200/60 backdrop-blur;
+		transition: transform .35s cubic-bezier(.215, .61, .355, 1), width .35s cubic-bezier(.215, .61, .355, 1), opacity .2s;
+	}
+	@media (prefers-reduced-motion: reduce) { .nav-pill { transition: none; } }
+	.nav-link { @apply relative rounded-full px-4 py-2.5 text-sm font-medium text-zinc-600 transition-colors hover:text-brand-700 hover:no-underline focus-visible:text-brand-700; }
+	.nav-link[aria-current="page"] { @apply text-brand-700; }
+	/* Two-line menu icon that turns into an X */
+	.menu-icon span { @apply absolute left-0 h-0.5 w-5 rounded-full bg-current transition-all duration-300; }
+	.menu-icon span:first-child { @apply top-0; }
+	.menu-icon span:last-child { @apply top-2; }
+	[aria-expanded="true"] > .menu-icon span:first-child { @apply top-1 rotate-45; }
+	[aria-expanded="true"] > .menu-icon span:last-child { @apply top-1 -rotate-45; }
+	/* Mobile menu: the grid-rows trick animates height without measuring it */
+	.mobile-menu { @apply grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out md:hidden; }
+	.mobile-menu[data-open] { @apply grid-rows-[1fr]; }
+	.mobile-link { @apply rounded-2xl px-3 py-3 text-base text-zinc-800 transition-colors hover:bg-zinc-50 hover:text-zinc-800 hover:no-underline; }
+	.mobile-link[aria-current="page"] { @apply bg-brand-50 font-semibold text-brand-700; }
+
+	/* Footer */
+	.footer-heading { @apply text-xs font-semibold tracking-wider text-zinc-900 uppercase; }
+	.footer-link { @apply text-sm text-zinc-600 transition-colors hover:text-brand-700 hover:no-underline; }
+
+	/* --- States toggled by static/js/app.js and chat.js --- */
+	.cart-badge { @apply absolute -top-0.5 -right-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-brand-700 px-1 text-[11px] font-semibold text-white; }
+	.cart-badge[data-count="0"] { @apply hidden; }
+	.cart-badge.bump { animation: bump .3s ease; }
+
+	.qty-control[data-qty="0"] .stepper { @apply hidden; }
+	.qty-control:not([data-qty="0"]) .add { @apply hidden; }
+	.qty-control.busy { @apply pointer-events-none opacity-60; }
+	.stepper { @apply inline-flex items-center rounded-lg border border-zinc-300 bg-white shadow-xs; }
+	.stepper button { @apply grid size-8 cursor-pointer place-items-center rounded-lg text-lg text-zinc-700 hover:bg-zinc-100; }
+	.stepper .qty { @apply min-w-6 text-center text-sm font-semibold; }
+
+	.toast { @apply pointer-events-auto flex items-start gap-3 rounded-2xl border border-zinc-200 border-l-4 border-l-sky-600 bg-white px-4 py-3 text-sm shadow-[0_12px_40px_rgba(24,24,27,0.12)]; }
+	.toast.success { @apply border-l-green-600; }
+	.toast.warning { @apply border-l-amber-500; }
+	.toast.error { @apply border-l-red-600; }
+	.toast p { @apply m-0 flex-1; }
+	.toast button { @apply cursor-pointer text-lg leading-none text-zinc-400 hover:text-zinc-700; }
+	.toast.hide { @apply -translate-y-1 opacity-0 transition duration-300; }
+
+	.chat-msg { @apply my-1.5 max-w-[85%] rounded-2xl px-3.5 py-2 text-sm whitespace-pre-wrap; }
+	.chat-user { @apply ml-auto rounded-br-sm bg-brand-700 text-white; }
+	.chat-assistant { @apply rounded-bl-sm border border-zinc-200 bg-white; }
+	.chat-assistant.typing::after { content: '▍'; @apply text-brand-700; animation: blink 1s steps(2) infinite; }
+	.chat-products { @apply my-2 flex max-w-[85%] flex-col gap-1.5; }
+	.chat-product { @apply flex items-center gap-2.5 rounded-xl border border-zinc-200 bg-white p-1.5 text-sm; }
+	.chat-product img { @apply size-9 rounded-lg object-cover; }
+	.chat-product span { @apply flex-1; }
+	.chat-suggestions { @apply my-2 flex flex-wrap gap-1.5; }
+	.chat-suggestions button { @apply cursor-pointer rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs hover:border-brand-300 hover:text-brand-700; }
+}
+
+@keyframes bump { 50% { transform: scale(1.3); } }
+@keyframes blink { 50% { opacity: 0; } }

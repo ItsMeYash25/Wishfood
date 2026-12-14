@@ -1,0 +1,51 @@
+{% extends 'staff/base.html' %}
+{% load staff_tags %}
+{% block title %}Reservations{% endblock %}
+
+{% block content %}
+<div class="flex flex-wrap items-baseline justify-between gap-2">
+	<h1 class="text-2xl">Reservations</h1>
+	<p class="text-sm text-stone-500">Today: {{ today_count }} booking{{ today_count|pluralize }}, {{ today_guests }} guest{{ today_guests|pluralize }}</p>
+</div>
+
+<div class="mt-5 flex flex-wrap items-center gap-2">
+	<nav class="inline-flex rounded-lg border border-stone-300 bg-white p-0.5 text-sm" aria-label="Reservation period">
+		<a href="?when=upcoming" class="rounded-md px-3 py-1.5 hover:no-underline {% if when != 'past' %}bg-stone-900 text-white{% else %}text-stone-600{% endif %}">Upcoming</a>
+		<a href="?when=past" class="rounded-md px-3 py-1.5 hover:no-underline {% if when == 'past' %}bg-stone-900 text-white{% else %}text-stone-600{% endif %}">Past</a>
+	</nav>
+	<form method="get" class="flex items-center gap-2">
+		<input type="hidden" name="when" value="{{ when }}">
+		<label for="date" class="sr-only">Date</label>
+		<input id="date" type="date" name="date" value="{{ day }}" class="w-44">
+		<button class="btn btn-secondary h-auto py-2.5" type="submit">Go</button>
+		{% if day %}<a href="?when={{ when }}" class="btn btn-ghost">Clear</a>{% endif %}
+	</form>
+</div>
+
+<div class="card mt-4 overflow-hidden p-0 sm:p-0">
+	<div class="relative overflow-x-auto">
+		<table class="w-full min-w-[520px] text-left text-sm">
+			<thead class="border-b border-stone-200 bg-stone-50 text-xs text-stone-500">
+				<tr><th class="px-4 py-2 font-medium">Date</th><th class="px-3 py-2 font-medium">Time</th><th class="px-3 py-2 font-medium">Guest</th><th class="px-3 py-2 text-right font-medium">Party</th><th class="px-4 py-2 font-medium">Booked</th></tr>
+			</thead>
+			<tbody class="divide-y divide-stone-100">
+				{% regroup page by date as days %}
+				{% for group in days %}
+				{% for r in group.list %}
+				<tr class="hover:bg-stone-50">
+					<td class="px-4 py-2.5 whitespace-nowrap">{% if forloop.first %}<span class="font-medium">{{ group.grouper|date:"D, j M" }}</span>{% endif %}</td>
+					<td class="px-3 py-2.5 tabular-nums">{{ r.time|time:"H:i" }}</td>
+					<td class="px-3 py-2.5">{{ r.user.get_full_name|default:r.user.username|default:"Guest" }}</td>
+					<td class="px-3 py-2.5 text-right tabular-nums">{{ r.member }}</td>
+					<td class="px-4 py-2.5 text-stone-500">{{ r.created_at|date:"j M"|default:"—" }}</td>
+				</tr>
+				{% endfor %}
+				{% empty %}
+				<tr><td colspan="5" class="px-4 py-8 text-center text-stone-500">No reservations.</td></tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	</div>
+</div>
+{% include 'staff/_pagination.html' %}
+{% endblock %}
