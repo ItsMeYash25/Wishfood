@@ -1,198 +1,1514 @@
 [
-  {
-    "model": "store.category",
-    "pk": 1,
-    "fields": {
-      "name": "Fast-Food"
-    }
-  },
-  {
-    "model": "store.category",
-    "pk": 2,
-    "fields": {
-      "name": "Punjabi"
-    }
-  },
-  {
-    "model": "store.category",
-    "pk": 3,
-    "fields": {
-      "name": "South-Indian"
-    }
-  },
-  {
-    "model": "store.category",
-    "pk": 4,
-    "fields": {
-      "name": "Chinese"
-    }
-  },
-  {
-    "model": "store.product",
-    "pk": 1,
-    "fields": {
-      "name": "Pizza",
-      "price": "299.00",
-      "category": 1,
-      "img": "images/products/karthik-garikapati-oBbTc1VoT-0-unsplash.jpg",
-      "description": "Cheesy oven-baked pizza with tomato sauce, mozzarella and fresh vegetable toppings.",
-      "tags": "cheesy, italian, veg, sharing, party"
-    }
-  },
-  {
-    "model": "store.product",
-    "pk": 2,
-    "fields": {
-      "name": "Burger",
-      "price": "149.00",
-      "category": 1,
-      "img": "images/products/Smashburger-recipe-120219.jpg",
-      "description": "Grilled veg patty burger with lettuce, tomato, onion and house sauce in a soft bun.",
-      "tags": "filling, american, veg, lunch, quick bite"
-    }
-  },
-  {
-    "model": "store.product",
-    "pk": 4,
-    "fields": {
-      "name": "Sandwich",
-      "price": "119.00",
-      "category": 1,
-      "img": "images/products/suea-sivilaisith-foHj73zCV3Y-unsplash.jpg",
-      "description": "Toasted sandwich layered with vegetables, cheese and green chutney.",
-      "tags": "light, breakfast, cheesy, veg, snack"
-    }
-  },
-  {
-    "model": "store.product",
-    "pk": 5,
-    "fields": {
-      "name": "Paneer",
-      "price": "229.00",
-      "category": 2,
-      "img": "images/products/paneer-butter-masala-recipe.jpg",
-      "description": "Paneer butter masala: soft cottage cheese cubes in a rich, creamy tomato and butter gravy.",
-      "tags": "creamy, rich, veg, punjabi, curry, dinner, goes with naan"
-    }
-  },
-  {
-    "model": "store.product",
-    "pk": 6,
-    "fields": {
-      "name": "Naan",
-      "price": "45.00",
-      "category": 2,
-      "img": "images/products/Homemade-Naan-stack-1.jpg",
-      "description": "Soft leavened flatbread baked in a clay tandoor and brushed with butter.",
-      "tags": "bread, punjabi, veg, side, goes with curry"
-    }
-  },
-  {
-    "model": "store.product",
-    "pk": 7,
-    "fields": {
-      "name": "Tandoori Roti",
-      "price": "25.00",
-      "category": 2,
-      "img": "images/products/IMG_9174-copy.jpg",
-      "description": "Whole wheat flatbread baked in a tandoor, slightly smoky and crisp.",
-      "tags": "bread, punjabi, veg, side, healthy, cheap"
-    }
-  },
-  {
-    "model": "store.product",
-    "pk": 8,
-    "fields": {
-      "name": "Idli-Sambhar",
-      "price": "79.00",
-      "category": 3,
-      "img": "images/products/rice-idli_620x330_71514979375.jpg",
-      "description": "Steamed rice cakes served with lentil sambhar and coconut chutney.",
-      "tags": "light, healthy, breakfast, steamed, south indian, veg"
-    }
-  },
-  {
-    "model": "store.product",
-    "pk": 9,
-    "fields": {
-      "name": "Dosa",
-      "price": "99.00",
-      "category": 3,
-      "img": "images/products/bl88uadgtcybcsbbl6kf.jpeg",
-      "description": "Thin crispy fermented rice and lentil crepe served with sambhar and chutney.",
-      "tags": "crispy, breakfast, south indian, veg"
-    }
-  },
-  {
-    "model": "store.product",
-    "pk": 10,
-    "fields": {
-      "name": "Uttapam",
-      "price": "109.00",
-      "category": 3,
-      "img": "images/products/2016_2image_17_01_022248439default_11-ll.jpg",
-      "description": "Thick rice pancake topped with onion, tomato and chilli, served with chutney.",
-      "tags": "breakfast, south indian, veg, mildly spicy"
-    }
-  },
-  {
-    "model": "store.product",
-    "pk": 11,
-    "fields": {
-      "name": "Veg dry Manchurian",
-      "price": "159.00",
-      "category": 4,
-      "img": "images/products/manchurian_VoaIp69.jpg",
-      "description": "Crispy vegetable balls tossed in a spicy, tangy Indo-Chinese garlic and soy sauce.",
-      "tags": "spicy, indo-chinese, veg, starter, tangy"
-    }
-  },
-  {
-    "model": "store.product",
-    "pk": 12,
-    "fields": {
-      "name": "Noodles",
-      "price": "149.00",
-      "category": 4,
-      "img": "images/products/noodles_J17VPy8.jpg",
-      "description": "Hakka noodles stir-fried with vegetables, soy sauce and spring onion.",
-      "tags": "indo-chinese, veg, stir fry, lunch, dinner"
-    }
-  },
-  {
-    "model": "store.product",
-    "pk": 13,
-    "fields": {
-      "name": "Manchurian Rice",
-      "price": "169.00",
-      "category": 4,
-      "img": "images/products/maxresdefault.jpg",
-      "description": "Fried rice served with vegetable manchurian in spicy gravy.",
-      "tags": "spicy, indo-chinese, rice, veg, filling, meal"
-    }
-  },
-  {
-    "model": "store.product",
-    "pk": 14,
-    "fields": {
-      "name": "VadaPav",
-      "price": "35.00",
-      "category": 1,
-      "img": "images/products/vadapav.jpg",
-      "description": "Mumbai street-food favourite: spiced potato fritter in a pav bun with garlic chutney.",
-      "tags": "spicy, street food, snack, cheap, mumbai, veg"
-    }
-  },
-  {
-    "model": "store.product",
-    "pk": 15,
-    "fields": {
-      "name": "Momos",
-      "price": "99.00",
-      "category": 1,
-      "img": "images/products/momos.jpg",
-      "description": "Steamed dumplings stuffed with vegetables, served with fiery red chutney.",
-      "tags": "steamed, snack, tibetan, veg, spicy chutney"
-    }
+{
+  "model": "store.category",
+  "pk": 1,
+  "fields": {
+    "name": "Fast-Food"
   }
+},
+{
+  "model": "store.category",
+  "pk": 2,
+  "fields": {
+    "name": "Punjabi"
+  }
+},
+{
+  "model": "store.category",
+  "pk": 3,
+  "fields": {
+    "name": "South-Indian"
+  }
+},
+{
+  "model": "store.category",
+  "pk": 4,
+  "fields": {
+    "name": "Chinese"
+  }
+},
+{
+  "model": "store.category",
+  "pk": 6,
+  "fields": {
+    "name": "Desserts"
+  }
+},
+{
+  "model": "store.category",
+  "pk": 8,
+  "fields": {
+    "name": "Rice & Biryani"
+  }
+},
+{
+  "model": "store.category",
+  "pk": 9,
+  "fields": {
+    "name": "Beverages"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 1,
+  "fields": {
+    "name": "Pizza",
+    "price": "299.00",
+    "category": 1,
+    "img": "images/products/karthik-garikapati-oBbTc1VoT-0-unsplash.jpg",
+    "description": "Cheesy oven-baked pizza with tomato sauce, mozzarella and fresh vegetable toppings.",
+    "tags": "cheesy, italian, veg, sharing, party",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 2,
+  "fields": {
+    "name": "Burger",
+    "price": "149.00",
+    "category": 1,
+    "img": "images/products/Smashburger-recipe-120219.jpg",
+    "description": "Grilled veg patty burger with lettuce, tomato, onion and house sauce in a soft bun.",
+    "tags": "filling, american, veg, lunch, quick bite",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 4,
+  "fields": {
+    "name": "Sandwich",
+    "price": "119.00",
+    "category": 1,
+    "img": "images/products/suea-sivilaisith-foHj73zCV3Y-unsplash.jpg",
+    "description": "Toasted sandwich layered with vegetables, cheese and green chutney.",
+    "tags": "light, breakfast, cheesy, veg, snack",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 5,
+  "fields": {
+    "name": "Paneer",
+    "price": "229.00",
+    "category": 2,
+    "img": "images/products/paneer-butter-masala-recipe.jpg",
+    "description": "Paneer butter masala: soft cottage cheese cubes in a rich, creamy tomato and butter gravy.",
+    "tags": "creamy, rich, veg, punjabi, curry, dinner, goes with naan",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 6,
+  "fields": {
+    "name": "Naan",
+    "price": "45.00",
+    "category": 2,
+    "img": "images/products/Homemade-Naan-stack-1.jpg",
+    "description": "Soft leavened flatbread baked in a clay tandoor and brushed with butter.",
+    "tags": "bread, punjabi, veg, side, goes with curry",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 7,
+  "fields": {
+    "name": "Tandoori Roti",
+    "price": "25.00",
+    "category": 2,
+    "img": "images/products/IMG_9174-copy.jpg",
+    "description": "Whole wheat flatbread baked in a tandoor, slightly smoky and crisp.",
+    "tags": "bread, punjabi, veg, side, healthy, cheap",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 8,
+  "fields": {
+    "name": "Idli-Sambhar",
+    "price": "79.00",
+    "category": 3,
+    "img": "images/products/rice-idli_620x330_71514979375.jpg",
+    "description": "Steamed rice cakes served with lentil sambhar and coconut chutney.",
+    "tags": "light, healthy, breakfast, steamed, south indian, veg",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 9,
+  "fields": {
+    "name": "Dosa",
+    "price": "99.00",
+    "category": 3,
+    "img": "images/products/bl88uadgtcybcsbbl6kf.jpeg",
+    "description": "Thin crispy fermented rice and lentil crepe served with sambhar and chutney.",
+    "tags": "crispy, breakfast, south indian, veg",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 10,
+  "fields": {
+    "name": "Uttapam",
+    "price": "109.00",
+    "category": 3,
+    "img": "images/products/2016_2image_17_01_022248439default_11-ll.jpg",
+    "description": "Thick rice pancake topped with onion, tomato and chilli, served with chutney.",
+    "tags": "breakfast, south indian, veg, mildly spicy",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 11,
+  "fields": {
+    "name": "Veg dry Manchurian",
+    "price": "159.00",
+    "category": 4,
+    "img": "images/products/manchurian_VoaIp69.jpg",
+    "description": "Crispy vegetable balls tossed in a spicy, tangy Indo-Chinese garlic and soy sauce.",
+    "tags": "spicy, indo-chinese, veg, starter, tangy",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 12,
+  "fields": {
+    "name": "Noodles",
+    "price": "149.00",
+    "category": 4,
+    "img": "images/products/noodles_J17VPy8.jpg",
+    "description": "Hakka noodles stir-fried with vegetables, soy sauce and spring onion.",
+    "tags": "indo-chinese, veg, stir fry, lunch, dinner",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 13,
+  "fields": {
+    "name": "Manchurian Rice",
+    "price": "169.00",
+    "category": 4,
+    "img": "images/products/maxresdefault.jpg",
+    "description": "Fried rice served with vegetable manchurian in spicy gravy.",
+    "tags": "spicy, indo-chinese, rice, veg, filling, meal",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 14,
+  "fields": {
+    "name": "VadaPav",
+    "price": "35.00",
+    "category": 1,
+    "img": "images/products/vadapav.jpg",
+    "description": "Mumbai street-food favourite: spiced potato fritter in a pav bun with garlic chutney.",
+    "tags": "spicy, street food, snack, cheap, mumbai, veg",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 15,
+  "fields": {
+    "name": "Momos",
+    "price": "99.00",
+    "category": 1,
+    "img": "images/products/momos.jpg",
+    "description": "Steamed dumplings stuffed with vegetables, served with fiery red chutney.",
+    "tags": "steamed, snack, tibetan, veg, spicy chutney",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 79,
+  "fields": {
+    "name": "Dal Makhani",
+    "price": "219.00",
+    "category": 2,
+    "img": "",
+    "description": "Black lentils slow-cooked overnight with butter and cream.",
+    "tags": "creamy, rich, veg, curry, dinner, goes with naan",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 80,
+  "fields": {
+    "name": "Chole Bhature",
+    "price": "179.00",
+    "category": 2,
+    "img": "",
+    "description": "Spicy chickpea curry with two fluffy fried bhature.",
+    "tags": "spicy, filling, veg, lunch, street food",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 81,
+  "fields": {
+    "name": "Kadai Paneer",
+    "price": "249.00",
+    "category": 2,
+    "img": "",
+    "description": "Paneer and capsicum tossed in a spicy kadai masala.",
+    "tags": "spicy, veg, curry, dinner, goes with naan",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 82,
+  "fields": {
+    "name": "Paneer Tikka",
+    "price": "239.00",
+    "category": 2,
+    "img": "",
+    "description": "Chargrilled paneer cubes marinated in yoghurt and spices.",
+    "tags": "starter, tandoor, smoky, veg, high protein",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 83,
+  "fields": {
+    "name": "Palak Paneer",
+    "price": "229.00",
+    "category": 2,
+    "img": "",
+    "description": "Cottage cheese in a smooth, mildly spiced spinach gravy.",
+    "tags": "healthy, mild, veg, curry, goes with roti",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 84,
+  "fields": {
+    "name": "Malai Kofta",
+    "price": "259.00",
+    "category": 2,
+    "img": "",
+    "description": "Paneer and potato dumplings in a sweet, creamy cashew gravy.",
+    "tags": "creamy, mild, rich, veg, curry",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 85,
+  "fields": {
+    "name": "Dal Tadka",
+    "price": "179.00",
+    "category": 2,
+    "img": "",
+    "description": "Yellow lentils tempered with ghee, cumin and garlic.",
+    "tags": "comfort food, mild, veg, curry, goes with rice",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 86,
+  "fields": {
+    "name": "Butter Naan",
+    "price": "55.00",
+    "category": 2,
+    "img": "",
+    "description": "Soft tandoor naan brushed generously with butter.",
+    "tags": "bread, veg, side, goes with curry",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 87,
+  "fields": {
+    "name": "Garlic Naan",
+    "price": "65.00",
+    "category": 2,
+    "img": "",
+    "description": "Tandoor naan topped with garlic and coriander.",
+    "tags": "bread, garlic, veg, side, goes with curry",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 88,
+  "fields": {
+    "name": "Lachha Paratha",
+    "price": "55.00",
+    "category": 2,
+    "img": "",
+    "description": "Flaky, layered whole wheat paratha from the tandoor.",
+    "tags": "bread, flaky, veg, side",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 89,
+  "fields": {
+    "name": "Aloo Paratha",
+    "price": "99.00",
+    "category": 2,
+    "img": "",
+    "description": "Whole wheat flatbread stuffed with spiced potato, served with curd and pickle.",
+    "tags": "breakfast, filling, veg, punjabi",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 90,
+  "fields": {
+    "name": "Rajma Chawal",
+    "price": "189.00",
+    "category": 2,
+    "img": "",
+    "description": "Kidney bean curry with steamed basmati rice.",
+    "tags": "comfort food, veg, meal, lunch",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 91,
+  "fields": {
+    "name": "Mix Veg",
+    "price": "199.00",
+    "category": 2,
+    "img": "",
+    "description": "Seasonal vegetables in a mildly spiced onion-tomato gravy.",
+    "tags": "healthy, veg, curry, mild",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 92,
+  "fields": {
+    "name": "Jeera Rice",
+    "price": "129.00",
+    "category": 2,
+    "img": "",
+    "description": "Basmati rice tempered with cumin and ghee.",
+    "tags": "rice, side, mild, veg, goes with dal",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 93,
+  "fields": {
+    "name": "Masala Dosa",
+    "price": "119.00",
+    "category": 3,
+    "img": "",
+    "description": "Crispy dosa filled with spiced potato, with sambhar and chutneys.",
+    "tags": "crispy, breakfast, veg, south indian",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 94,
+  "fields": {
+    "name": "Mysore Masala Dosa",
+    "price": "139.00",
+    "category": 3,
+    "img": "",
+    "description": "Dosa spread with fiery red chutney and filled with potato masala.",
+    "tags": "spicy, crispy, breakfast, veg",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 95,
+  "fields": {
+    "name": "Rava Dosa",
+    "price": "129.00",
+    "category": 3,
+    "img": "",
+    "description": "Lacy semolina dosa with onions, green chilli and cumin.",
+    "tags": "crispy, breakfast, veg, light",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 96,
+  "fields": {
+    "name": "Medu Vada",
+    "price": "89.00",
+    "category": 3,
+    "img": "",
+    "description": "Crisp lentil doughnuts with sambhar and coconut chutney.",
+    "tags": "crispy, breakfast, snack, veg",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 97,
+  "fields": {
+    "name": "Onion Uttapam",
+    "price": "119.00",
+    "category": 3,
+    "img": "",
+    "description": "Thick rice pancake topped with onions and coriander.",
+    "tags": "breakfast, veg, south indian, filling",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 98,
+  "fields": {
+    "name": "Pongal",
+    "price": "109.00",
+    "category": 3,
+    "img": "",
+    "description": "Comforting rice and moong dal cooked with ghee, pepper and cumin.",
+    "tags": "breakfast, mild, comfort food, veg",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 99,
+  "fields": {
+    "name": "Lemon Rice",
+    "price": "119.00",
+    "category": 3,
+    "img": "",
+    "description": "Tangy rice tempered with peanuts, curry leaves and mustard seeds.",
+    "tags": "rice, tangy, light, veg, lunch",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 100,
+  "fields": {
+    "name": "Curd Rice",
+    "price": "109.00",
+    "category": 3,
+    "img": "",
+    "description": "Cool yoghurt rice tempered with mustard seeds and curry leaves.",
+    "tags": "light, cooling, mild, veg, lunch",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 101,
+  "fields": {
+    "name": "Paper Dosa",
+    "price": "149.00",
+    "category": 3,
+    "img": "",
+    "description": "Extra-long, paper-thin crispy dosa with sambhar and chutneys.",
+    "tags": "crispy, light, veg, breakfast",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 102,
+  "fields": {
+    "name": "Schezwan Noodles",
+    "price": "169.00",
+    "category": 4,
+    "img": "",
+    "description": "Hakka noodles tossed in fiery Schezwan sauce with vegetables.",
+    "tags": "spicy, indo-chinese, veg, noodles",
+    "is_available": true,
+    "img_url": "https://images.unsplash.com/photo-1789990662414-f607ba6405f3?ixid=M3wxMTYzMTEwfDB8MXxzZWFyY2h8MXx8U2NoZXp3YW4lMjBOb29kbGVzJTIwZm9vZHxlbnwxfDB8fHwxNzk3MjYwNDU1fDA&ixlib=rb-4.1.0&w=800&h=600&fit=crop&crop=entropy&q=75&fm=jpg",
+    "img_credit": "Zoshua Colah",
+    "img_credit_url": "https://unsplash.com/@zoshuacolah?utm_source=wishfood&utm_medium=referral",
+    "img_source": "unsplash",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 103,
+  "fields": {
+    "name": "Veg Fried Rice",
+    "price": "159.00",
+    "category": 4,
+    "img": "",
+    "description": "Wok-tossed rice with vegetables, soy sauce and spring onion.",
+    "tags": "indo-chinese, rice, veg, mild",
+    "is_available": true,
+    "img_url": "https://images.unsplash.com/photo-1664717698774-84f62382613b?ixid=M3wxMTYzMTEwfDB8MXxzZWFyY2h8Mnx8VmVnJTIwRnJpZWQlMjBSaWNlJTIwZm9vZHxlbnwxfDB8fHwxNzk3MjYwNDU4fDA&ixlib=rb-4.1.0&w=800&h=600&fit=crop&crop=entropy&q=75&fm=jpg",
+    "img_credit": "herry shani",
+    "img_credit_url": "https://unsplash.com/@herryshani?utm_source=wishfood&utm_medium=referral",
+    "img_source": "unsplash",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 104,
+  "fields": {
+    "name": "Schezwan Fried Rice",
+    "price": "169.00",
+    "category": 4,
+    "img": "",
+    "description": "Spicy fried rice with Schezwan sauce and crunchy vegetables.",
+    "tags": "spicy, indo-chinese, rice, veg",
+    "is_available": true,
+    "img_url": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?ixid=M3wxMTYzMTEwfDB8MXxzZWFyY2h8MXx8U2NoZXp3YW4lMjBGcmllZCUyMFJpY2UlMjBmb29kfGVufDF8MHx8fDE3OTcyNjA0NTR8MA&ixlib=rb-4.1.0&w=800&h=600&fit=crop&crop=entropy&q=75&fm=jpg",
+    "img_credit": "Christopher Alvarenga",
+    "img_credit_url": "https://unsplash.com/@krizphoto?utm_source=wishfood&utm_medium=referral",
+    "img_source": "unsplash",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 105,
+  "fields": {
+    "name": "Chilli Paneer",
+    "price": "219.00",
+    "category": 4,
+    "img": "",
+    "description": "Crispy paneer tossed with peppers, onion and chilli-soy sauce.",
+    "tags": "spicy, starter, indo-chinese, veg",
+    "is_available": true,
+    "img_url": "https://images.unsplash.com/photo-1690401767645-595de0e0e5f8?ixid=M3wxMTYzMTEwfDB8MXxzZWFyY2h8Mnx8Q2hpbGxpJTIwUGFuZWVyJTIwZm9vZHxlbnwxfDB8fHwxNzk3MjYwNDQ5fDA&ixlib=rb-4.1.0&w=800&h=600&fit=crop&crop=entropy&q=75&fm=jpg",
+    "img_credit": "Pixelsnap Visualz",
+    "img_credit_url": "https://unsplash.com/@pixelsnap_visualz?utm_source=wishfood&utm_medium=referral",
+    "img_source": "unsplash",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 106,
+  "fields": {
+    "name": "Gobi Manchurian",
+    "price": "179.00",
+    "category": 4,
+    "img": "",
+    "description": "Crispy cauliflower in a tangy, garlicky Manchurian sauce.",
+    "tags": "spicy, tangy, starter, indo-chinese, veg",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 107,
+  "fields": {
+    "name": "Spring Rolls",
+    "price": "149.00",
+    "category": 4,
+    "img": "",
+    "description": "Crisp rolls stuffed with stir-fried vegetables and noodles.",
+    "tags": "starter, crispy, snack, veg",
+    "is_available": true,
+    "img_url": "https://images.unsplash.com/photo-1695712641569-05eee7b37b6d?ixid=M3wxMTYzMTEwfDB8MXxzZWFyY2h8MXx8U3ByaW5nJTIwUm9sbHMlMjBmb29kfGVufDF8MHx8fDE3OTcyNjA0NTd8MA&ixlib=rb-4.1.0&w=800&h=600&fit=crop&crop=entropy&q=75&fm=jpg",
+    "img_credit": "Budi Puspa Wijaya",
+    "img_credit_url": "https://unsplash.com/@budi_puspa_wijaya?utm_source=wishfood&utm_medium=referral",
+    "img_source": "unsplash",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 108,
+  "fields": {
+    "name": "Veg Manchow Soup",
+    "price": "119.00",
+    "category": 4,
+    "img": "",
+    "description": "Spicy, garlicky soup topped with crispy fried noodles.",
+    "tags": "soup, spicy, warm, veg",
+    "is_available": true,
+    "img_url": "https://images.unsplash.com/photo-1527976746453-f363eac4d889?ixid=M3wxMTYzMTEwfDB8MXxzZWFyY2h8MXx8bWFuY2hvdyUyMHNvdXAlMjBmb29kfGVufDF8MHx8fDE3OTcyNjA0NTl8MA&ixlib=rb-4.1.0&w=800&h=600&fit=crop&crop=entropy&q=75&fm=jpg",
+    "img_credit": "Artiom Vallat",
+    "img_credit_url": "https://unsplash.com/@virussinside?utm_source=wishfood&utm_medium=referral",
+    "img_source": "unsplash",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 109,
+  "fields": {
+    "name": "Hot and Sour Soup",
+    "price": "119.00",
+    "category": 4,
+    "img": "",
+    "description": "Tangy, peppery soup with vegetables and tofu.",
+    "tags": "soup, spicy, tangy, warm, veg",
+    "is_available": true,
+    "img_url": "https://images.unsplash.com/photo-1680359870872-2ed4e89af3b9?ixid=M3wxMTYzMTEwfDB8MXxzZWFyY2h8NXx8SG90JTIwYW5kJTIwU291ciUyMFNvdXAlMjBmb29kfGVufDF8MHx8fDE3OTcyNjA0NTN8MA&ixlib=rb-4.1.0&w=800&h=600&fit=crop&crop=entropy&q=75&fm=jpg",
+    "img_credit": "PRATEEK JAISWAL",
+    "img_credit_url": "https://unsplash.com/@prateekjaiswal?utm_source=wishfood&utm_medium=referral",
+    "img_source": "unsplash",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 110,
+  "fields": {
+    "name": "Honey Chilli Potato",
+    "price": "179.00",
+    "category": 4,
+    "img": "",
+    "description": "Crispy potato fingers glazed in sweet and spicy honey chilli sauce.",
+    "tags": "sweet, spicy, starter, snack, veg",
+    "is_available": true,
+    "img_url": "https://images.unsplash.com/photo-1633959639799-6d3f66e05710?ixid=M3wxMTYzMTEwfDB8MXxzZWFyY2h8MXx8Y2hpbGxpJTIwcG90YXRvJTIwZm9vZHxlbnwxfDB8fHwxNzk3MjYwNDUyfDA&ixlib=rb-4.1.0&w=800&h=600&fit=crop&crop=entropy&q=75&fm=jpg",
+    "img_credit": "Markus Winkler",
+    "img_credit_url": "https://unsplash.com/@markuswinkler?utm_source=wishfood&utm_medium=referral",
+    "img_source": "unsplash",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 111,
+  "fields": {
+    "name": "Margherita Pizza",
+    "price": "249.00",
+    "category": 1,
+    "img": "",
+    "description": "Classic pizza with tomato sauce, mozzarella and basil.",
+    "tags": "cheesy, italian, veg, pizza",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 112,
+  "fields": {
+    "name": "Farmhouse Pizza",
+    "price": "329.00",
+    "category": 1,
+    "img": "",
+    "description": "Loaded with capsicum, onion, tomato, mushroom and sweet corn.",
+    "tags": "cheesy, pizza, veg, sharing",
+    "is_available": true,
+    "img_url": "https://images.unsplash.com/photo-1590947132387-155cc02f3212?ixid=M3wxMTYzMTEwfDB8MXxzZWFyY2h8MXx8dmVnZXRhYmxlJTIwcGl6emElMjBmb29kfGVufDF8MHx8fDE3OTcyNjA0NzB8MA&ixlib=rb-4.1.0&w=800&h=600&fit=crop&crop=entropy&q=75&fm=jpg",
+    "img_credit": "Vit Ch",
+    "img_credit_url": "https://unsplash.com/@v_uk_europe?utm_source=wishfood&utm_medium=referral",
+    "img_source": "unsplash",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 113,
+  "fields": {
+    "name": "Paneer Tikka Pizza",
+    "price": "349.00",
+    "category": 1,
+    "img": "",
+    "description": "Tandoori paneer tikka, onions and peppers on a cheesy base.",
+    "tags": "cheesy, pizza, spicy, veg, fusion",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 114,
+  "fields": {
+    "name": "French Fries",
+    "price": "99.00",
+    "category": 1,
+    "img": "",
+    "description": "Golden, crispy salted fries.",
+    "tags": "snack, side, crispy, veg, kids",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 115,
+  "fields": {
+    "name": "Peri Peri Fries",
+    "price": "129.00",
+    "category": 1,
+    "img": "",
+    "description": "Crispy fries tossed in tangy peri peri seasoning.",
+    "tags": "snack, spicy, side, veg",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 116,
+  "fields": {
+    "name": "Veg Club Sandwich",
+    "price": "149.00",
+    "category": 1,
+    "img": "",
+    "description": "Triple-decker toasted sandwich with veggies, cheese and eggless mayo.",
+    "tags": "filling, sandwich, cheesy, veg",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 117,
+  "fields": {
+    "name": "Grilled Cheese Sandwich",
+    "price": "129.00",
+    "category": 1,
+    "img": "",
+    "description": "Toasted sandwich oozing with melted cheese.",
+    "tags": "cheesy, snack, sandwich, veg, kids",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 118,
+  "fields": {
+    "name": "Aloo Tikki Burger",
+    "price": "99.00",
+    "category": 1,
+    "img": "",
+    "description": "Spiced potato patty burger with onions and eggless mint mayo.",
+    "tags": "burger, cheap, veg, snack",
+    "is_available": true,
+    "img_url": "https://images.unsplash.com/photo-1520072959219-c595dc870360?ixid=M3wxMTYzMTEwfDB8MXxzZWFyY2h8MXx8dmVnZ2llJTIwYnVyZ2VyJTIwZm9vZHxlbnwxfDB8fHwxNzk3MjYwNDY2fDA&ixlib=rb-4.1.0&w=800&h=600&fit=crop&crop=entropy&q=75&fm=jpg",
+    "img_credit": "Lefteris kallergis",
+    "img_credit_url": "https://unsplash.com/@lefterisk?utm_source=wishfood&utm_medium=referral",
+    "img_source": "unsplash",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 119,
+  "fields": {
+    "name": "Cheese Burger",
+    "price": "159.00",
+    "category": 1,
+    "img": "",
+    "description": "Veg patty with a slice of melted cheese, lettuce and sauces.",
+    "tags": "burger, cheesy, veg",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 120,
+  "fields": {
+    "name": "Pav Bhaji",
+    "price": "149.00",
+    "category": 1,
+    "img": "",
+    "description": "Buttery mashed vegetable curry with toasted pav, a Mumbai classic.",
+    "tags": "street food, mumbai, spicy, buttery, veg",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 121,
+  "fields": {
+    "name": "Misal Pav",
+    "price": "129.00",
+    "category": 1,
+    "img": "",
+    "description": "Fiery Maharashtrian sprouts curry topped with farsan, onion and lemon, with pav.",
+    "tags": "spicy, street food, maharashtrian, breakfast, veg",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 122,
+  "fields": {
+    "name": "Dabeli",
+    "price": "59.00",
+    "category": 1,
+    "img": "",
+    "description": "Sweet-spicy potato filling in pav with pomegranate and peanuts.",
+    "tags": "street food, snack, cheap, sweet, veg",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 123,
+  "fields": {
+    "name": "Pani Puri",
+    "price": "60.00",
+    "category": 1,
+    "img": "",
+    "description": "Crisp puris filled with spicy tamarind water, potato and chickpeas.",
+    "tags": "street food, tangy, spicy, snack, veg",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 124,
+  "fields": {
+    "name": "Sev Puri",
+    "price": "79.00",
+    "category": 1,
+    "img": "",
+    "description": "Crisp puris topped with potato, chutneys and fine sev.",
+    "tags": "street food, tangy, snack, chaat, veg",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 125,
+  "fields": {
+    "name": "Bhel Puri",
+    "price": "69.00",
+    "category": 1,
+    "img": "",
+    "description": "Puffed rice tossed with chutneys, onion, tomato and sev.",
+    "tags": "street food, light, chaat, snack, veg",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 126,
+  "fields": {
+    "name": "Veg Biryani",
+    "price": "229.00",
+    "category": 8,
+    "img": "",
+    "description": "Fragrant basmati rice layered with vegetables and whole spices, with raita.",
+    "tags": "biryani, rice, spicy, veg, meal",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 127,
+  "fields": {
+    "name": "Paneer Biryani",
+    "price": "269.00",
+    "category": 8,
+    "img": "",
+    "description": "Dum-cooked biryani with marinated paneer and saffron.",
+    "tags": "biryani, rice, paneer, veg, meal",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 128,
+  "fields": {
+    "name": "Hyderabadi Veg Dum Biryani",
+    "price": "249.00",
+    "category": 8,
+    "img": "",
+    "description": "Slow-cooked Hyderabadi-style biryani with mint and fried onions.",
+    "tags": "biryani, spicy, rice, veg, meal",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 129,
+  "fields": {
+    "name": "Veg Pulao",
+    "price": "179.00",
+    "category": 8,
+    "img": "",
+    "description": "Mildly spiced basmati rice with peas, carrots and beans.",
+    "tags": "rice, mild, veg, meal",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 130,
+  "fields": {
+    "name": "Gulab Jamun",
+    "price": "79.00",
+    "category": 6,
+    "img": "",
+    "description": "Two warm milk dumplings soaked in rose-cardamom syrup.",
+    "tags": "sweet, dessert, warm, veg",
+    "is_available": true,
+    "img_url": "https://images.unsplash.com/photo-1593701461250-d7b22dfd3a77?ixid=M3wxMTYzMTEwfDB8MXxzZWFyY2h8OHx8R3VsYWIlMjBKYW11biUyMGZvb2R8ZW58MXwwfHx8MTc5NzI2MDQ2Mnww&ixlib=rb-4.1.0&w=800&h=600&fit=crop&crop=entropy&q=75&fm=jpg",
+    "img_credit": "jaikishan patel",
+    "img_credit_url": "https://unsplash.com/@magictype?utm_source=wishfood&utm_medium=referral",
+    "img_source": "unsplash",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 131,
+  "fields": {
+    "name": "Rasmalai",
+    "price": "109.00",
+    "category": 6,
+    "img": "",
+    "description": "Soft cottage cheese discs in chilled saffron milk.",
+    "tags": "sweet, dessert, chilled, veg",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 132,
+  "fields": {
+    "name": "Gajar Halwa",
+    "price": "119.00",
+    "category": 6,
+    "img": "",
+    "description": "Slow-cooked carrot pudding with ghee, milk and nuts.",
+    "tags": "sweet, dessert, warm, winter, veg",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 133,
+  "fields": {
+    "name": "Kulfi",
+    "price": "89.00",
+    "category": 6,
+    "img": "",
+    "description": "Traditional malai kulfi with pistachio.",
+    "tags": "sweet, dessert, frozen, veg",
+    "is_available": true,
+    "img_url": "",
+    "img_credit": "",
+    "img_credit_url": "",
+    "img_source": "",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 134,
+  "fields": {
+    "name": "Eggless Chocolate Brownie",
+    "price": "129.00",
+    "category": 6,
+    "img": "",
+    "description": "Fudgy eggless chocolate brownie, best with ice cream.",
+    "tags": "sweet, dessert, chocolate, eggless, veg",
+    "is_available": true,
+    "img_url": "https://images.unsplash.com/photo-1588539543889-20cc7ce4df55?ixid=M3wxMTYzMTEwfDB8MXxzZWFyY2h8Mnx8Y2hvY29sYXRlJTIwYnJvd25pZSUyMGZvb2R8ZW58MXwwfHx8MTc5NzI2MDQ2MHww&ixlib=rb-4.1.0&w=800&h=600&fit=crop&crop=entropy&q=75&fm=jpg",
+    "img_credit": "iMattSmart",
+    "img_credit_url": "https://unsplash.com/@imattsmart?utm_source=wishfood&utm_medium=referral",
+    "img_source": "unsplash",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 135,
+  "fields": {
+    "name": "Masala Chai",
+    "price": "39.00",
+    "category": 9,
+    "img": "",
+    "description": "Strong tea brewed with milk, ginger and cardamom.",
+    "tags": "tea, hot, drink, breakfast",
+    "is_available": true,
+    "img_url": "https://images.unsplash.com/photo-1683533699004-7f6b9e5a073f?ixid=M3wxMTYzMTEwfDB8MXxzZWFyY2h8MXx8bWFzYWxhJTIwY2hhaSUyMHRlYSUyMGZvb2R8ZW58MXwwfHx8MTc5NzI2MDQ0Nnww&ixlib=rb-4.1.0&w=800&h=600&fit=crop&crop=entropy&q=75&fm=jpg",
+    "img_credit": "Ananthan Chithiraikani",
+    "img_credit_url": "https://unsplash.com/@ananthan8110?utm_source=wishfood&utm_medium=referral",
+    "img_source": "unsplash",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 136,
+  "fields": {
+    "name": "Filter Coffee",
+    "price": "49.00",
+    "category": 9,
+    "img": "",
+    "description": "South Indian filter coffee with frothy milk.",
+    "tags": "coffee, hot, drink, breakfast, south indian",
+    "is_available": true,
+    "img_url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Indian_filter_coffee_in_Dabarah.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "img_credit": "Unknown author",
+    "img_credit_url": "https://commons.wikimedia.org/wiki/File:Indian_filter_coffee_in_Dabarah.jpg",
+    "img_source": "wikimedia",
+    "img_license": "CC BY-SA 3.0",
+    "img_license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 137,
+  "fields": {
+    "name": "Sweet Lassi",
+    "price": "79.00",
+    "category": 9,
+    "img": "",
+    "description": "Thick, chilled sweet yoghurt drink.",
+    "tags": "drink, cold, sweet, punjabi",
+    "is_available": true,
+    "img_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Lassi_%28Sweet%29.JPG/960px-Lassi_%28Sweet%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "img_credit": "Nivasdurai",
+    "img_credit_url": "https://commons.wikimedia.org/wiki/File:Lassi_(Sweet).JPG",
+    "img_source": "wikimedia",
+    "img_license": "CC BY-SA 4.0",
+    "img_license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 138,
+  "fields": {
+    "name": "Mango Lassi",
+    "price": "99.00",
+    "category": 9,
+    "img": "",
+    "description": "Chilled yoghurt blended with Alphonso mango pulp.",
+    "tags": "drink, cold, sweet, mango",
+    "is_available": true,
+    "img_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Lassi_de_mango.JPG/960px-Lassi_de_mango.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "img_credit": "ProtoplasmaKid",
+    "img_credit_url": "https://commons.wikimedia.org/wiki/File:Lassi_de_mango.JPG",
+    "img_source": "wikimedia",
+    "img_license": "CC BY-SA 4.0",
+    "img_license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 139,
+  "fields": {
+    "name": "Cold Coffee",
+    "price": "119.00",
+    "category": 9,
+    "img": "",
+    "description": "Blended iced coffee with milk and a scoop of ice cream.",
+    "tags": "drink, cold, coffee, sweet",
+    "is_available": true,
+    "img_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Cold_Coffee_3.jpg/960px-Cold_Coffee_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "img_credit": "Gannu03",
+    "img_credit_url": "https://commons.wikimedia.org/wiki/File:Cold_Coffee_3.jpg",
+    "img_source": "wikimedia",
+    "img_license": "CC BY-SA 4.0",
+    "img_license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 140,
+  "fields": {
+    "name": "Fresh Lime Soda",
+    "price": "69.00",
+    "category": 9,
+    "img": "",
+    "description": "Fizzy lime soda, sweet or salted.",
+    "tags": "drink, cold, refreshing",
+    "is_available": true,
+    "img_url": "https://images.unsplash.com/photo-1634976245495-443328555f70?ixid=M3wxMTYzMTEwfDB8MXxzZWFyY2h8M3x8bGltZSUyMHNvZGElMjBkcmluayUyMGZvb2R8ZW58MXwwfHx8MTc5NzI2MDQ0M3ww&ixlib=rb-4.1.0&w=800&h=600&fit=crop&crop=entropy&q=75&fm=jpg",
+    "img_credit": "engin akyurt",
+    "img_credit_url": "https://unsplash.com/@enginakyurt?utm_source=wishfood&utm_medium=referral",
+    "img_source": "unsplash",
+    "img_license": "",
+    "img_license_url": ""
+  }
+},
+{
+  "model": "store.product",
+  "pk": 141,
+  "fields": {
+    "name": "Chaas",
+    "price": "49.00",
+    "category": 9,
+    "img": "",
+    "description": "Spiced buttermilk with cumin and coriander.",
+    "tags": "drink, cold, light, refreshing, digestive",
+    "is_available": true,
+    "img_url": "https://images.unsplash.com/photo-1630409346699-79481a79db52?ixid=M3wxMTYzMTEwfDB8MXxzZWFyY2h8MXx8YnV0dGVybWlsayUyMGNoYWFzJTIwZm9vZHxlbnwxfDB8fHwxNzk3MjYwNDM4fDA&ixlib=rb-4.1.0&w=800&h=600&fit=crop&crop=entropy&q=75&fm=jpg",
+    "img_credit": "Mario Raj",
+    "img_credit_url": "https://unsplash.com/@chefmariii?utm_source=wishfood&utm_medium=referral",
+    "img_source": "unsplash",
+    "img_license": "",
+    "img_license_url": ""
+  }
+}
 ]

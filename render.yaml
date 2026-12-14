@@ -4,6 +4,7 @@ services:
     name: wishfood
     runtime: python
     plan: free
+    region: singapore   # closest Render region to India
     buildCommand: ./build.sh
     # One worker keeps memory under the free plan's 512 MB; threads serve requests and the chat stream
     startCommand: gunicorn wishfood.wsgi --workers 1 --threads 4 --timeout 120
