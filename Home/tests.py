@@ -62,3 +62,18 @@ class DemoBannerTests(TestCase):
     @override_settings(DEMO_MODE=False)
     def test_no_banner_otherwise(self):
         self.assertNotContains(self.client.get('/'), 'Portfolio demo.')
+
+
+class HomeForGoogleReviewTests(TestCase):
+    def test_home_is_public_names_the_app_and_explains_google_sign_in(self):
+        response = self.client.get('/')
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, '<title>Wishfood')
+        self.assertContains(response, 'About Wishfood')
+        self.assertContains(response, 'How Wishfood uses Google sign-in')
+        self.assertContains(response, 'href="/privacy"')
+
+    @override_settings(GOOGLE_SITE_VERIFICATION='abc123')
+    def test_search_console_tag(self):
+        self.assertContains(self.client.get('/'), '<meta name="google-site-verification" content="abc123">')
+

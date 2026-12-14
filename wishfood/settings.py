@@ -181,6 +181,9 @@ SUPPORT_EMAIL = os.environ.get('SUPPORT_EMAIL') or EMAIL_HOST_USER or 'support@e
 GOOGLE_CLIENT_ID = os.environ.get('GOOGLE_CLIENT_ID', '')
 GOOGLE_CLIENT_SECRET = os.environ.get('GOOGLE_CLIENT_SECRET', '')
 
+# Google Search Console ownership check: the content value of the <meta name="google-site-verification"> tag
+GOOGLE_SITE_VERIFICATION = os.environ.get('GOOGLE_SITE_VERIFICATION', '')
+
 # Portfolio/demo deployment: shows a banner saying orders aren't real and payments use Razorpay test mode
 DEMO_MODE = os.environ.get('DEMO_MODE', 'False') == 'True'
 

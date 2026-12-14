@@ -1,5 +1,5 @@
 {% extends 'extras/base.html' %}
-{% block title %}Wishfood: fresh food, delivered{% endblock title %}
+{% block title %}Wishfood – order vegetarian food online{% endblock title %}
 
 {% block content %}
 <section aria-labelledby="hero-title" class="relative py-6 sm:py-10">
@@ -7,7 +7,7 @@
 	<div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14">
 		<div class="flex flex-col gap-6">
 			<span class="inline-flex w-fit items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-medium text-brand-800">
-				<span aria-hidden="true" class="size-1.5 rounded-full bg-brand-600"></span>100% vegetarian kitchen
+				<span aria-hidden="true" class="size-1.5 rounded-full bg-brand-600"></span>Wishfood · 100% vegetarian kitchen
 			</span>
 			<h1 id="hero-title" class="text-4xl leading-[1.1] font-semibold tracking-tight text-balance text-zinc-900 sm:text-5xl">
 				Food you'll wish for, <span class="text-brand-700">delivered hot.</span>
@@ -91,4 +91,28 @@
 		</form>
 	</section>
 </div>
+<section aria-labelledby="about-title" class="mt-14 grid gap-6 rounded-3xl border border-zinc-200 bg-zinc-50 p-6 sm:mt-20 sm:p-10 md:grid-cols-2 md:gap-10">
+	<div>
+		<h2 id="about-title" class="section-title">About Wishfood</h2>
+		<p class="mt-3 text-base leading-7 text-zinc-600">Wishfood is an online food ordering app for a vegetarian restaurant. It's a
+			portfolio demo project: orders aren't real and payments run in Razorpay's test mode.</p>
+		<ul class="mt-4 space-y-2 text-sm leading-6 text-zinc-700">
+			<li>Browse the menu, or describe what you feel like eating and let AI search find it.</li>
+			<li>Order for delivery and pay securely with Razorpay.</li>
+			<li>Track your order from the kitchen to your door, and reserve a table.</li>
+		</ul>
+	</div>
+	<div>
+		<h2 class="section-title">How Wishfood uses Google sign-in</h2>
+		<p class="mt-3 text-sm leading-6 text-zinc-600">If you choose "Continue with Google", Wishfood receives only your
+			<strong class="font-medium text-zinc-900">name and email address</strong>. We use them to create your account so you can place
+			orders, see your order history and get receipts. Wishfood can't post anything or see anything else in your Google account.
+			You can also sign in with a one-time code sent to your email instead.</p>
+		<p class="mt-4 text-sm">
+			<a href="{% url 'privacy' %}" class="text-link">Privacy Policy</a>
+			<span class="text-zinc-300" aria-hidden="true"> · </span>
+			<a href="{% url 'terms' %}" class="text-link">Terms of Service</a>
+		</p>
+	</div>
+</section>
 {% endblock content %}

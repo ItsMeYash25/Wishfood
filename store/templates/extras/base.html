@@ -8,6 +8,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="theme-color" content="#ffffff">
 	<meta name="csrf-token" content="{{ csrf_token }}">
+	{% if google_site_verification %}<meta name="google-site-verification" content="{{ google_site_verification }}">{% endif %}
 	<meta name="description" content="Wishfood: order freshly made vegetarian food online, find dishes with AI search, and reserve a table.">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -25,6 +25,8 @@ services:
         sync: false
       - key: SUPPORT_EMAIL
         sync: false
+      - key: GOOGLE_SITE_VERIFICATION   # from Google Search Console (HTML tag method)
+        sync: false
       - key: RAZORPAY_KEY_ID
         sync: false
       - key: RAZORPAY_KEY_SECRET
